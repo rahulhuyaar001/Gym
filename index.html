@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg: #07080c;
-      --surface: rgba(15, 18, 26, 0.84);
-      --surface-2: rgba(24, 29, 41, 0.88);
+      --surface: rgba(15, 18, 26, 0.85);
+      --surface-2: rgba(24, 29, 41, 0.9);
       --surface-solid: #11151f;
       --border: rgba(255, 255, 255, 0.12);
       --text: #ffffff;
@@ -41,17 +41,13 @@
       min-height: 100vh;
     }
 
-    /* LAYOUT */
-    .app-shell {
-      display: flex;
-      min-height: 100vh;
-    }
+    .app-shell { display: flex; min-height: 100vh; }
 
     /* LEFT SIDEBAR */
     aside.sidebar {
       width: var(--sidebar-w);
       position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
-      background: rgba(10, 12, 18, 0.94);
+      background: rgba(10, 12, 18, 0.95);
       backdrop-filter: blur(18px);
       border-right: 1px solid var(--border);
       display: flex; flex-direction: column;
@@ -99,18 +95,10 @@
       padding: 2px 8px; border-radius: 999px; display: none;
     }
 
-    .side-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 14px; display: grid; gap: 8px;
-    }
+    .side-footer { border-top: 1px solid var(--border); padding-top: 14px; display: grid; gap: 8px; }
 
     /* MAIN AREA */
-    .main-wrap {
-      flex: 1;
-      margin-left: var(--sidebar-w);
-      min-width: 0;
-      display: flex; flex-direction: column;
-    }
+    .main-wrap { flex: 1; margin-left: var(--sidebar-w); min-width: 0; display: flex; flex-direction: column; }
 
     header.topbar {
       position: sticky; top: 0; z-index: 30;
@@ -123,15 +111,12 @@
     .top-left { display: flex; align-items: center; gap: 12px; }
     .menu-toggle {
       display: none; background: var(--surface-2); border: 1px solid var(--border);
-      color: #fff; width: 42px; height: 42px; border-radius: 10px;
-      font-size: 20px; cursor: pointer;
+      color: #fff; width: 42px; height: 42px; border-radius: 10px; font-size: 20px; cursor: pointer;
     }
     .page-title { font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px; }
     .top-actions { display: flex; gap: 8px; align-items: center; }
 
-    .sidebar-backdrop {
-      display: none; position: fixed; inset: 0; z-index: 45; background: rgba(0,0,0,0.65);
-    }
+    .sidebar-backdrop { display: none; position: fixed; inset: 0; z-index: 45; background: rgba(0,0,0,0.65); }
 
     @media (max-width: 860px) {
       aside.sidebar { transform: translateX(-100%); }
@@ -148,7 +133,6 @@
     .section.active { display: block; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* STATS */
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
     @media (min-width: 760px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
     .stat-card {
@@ -173,7 +157,6 @@
       margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
 
-    /* INPUTS & CHIPS */
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     input, select, textarea {
       background: rgba(8, 10, 15, 0.9); border: 1px solid var(--border); color: var(--text);
@@ -191,7 +174,6 @@
     }
     .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* BUTTONS */
     .btn {
       border: 1px solid transparent; border-radius: 11px; padding: 11px 15px;
       font-size: 14px; font-weight: 800; cursor: pointer;
@@ -199,6 +181,7 @@
       text-transform: uppercase; letter-spacing: 0.3px;
     }
     .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; }
     .btn-green { background: rgba(0, 230, 118, 0.14); color: var(--green); border-color: rgba(0, 230, 118, 0.4); }
     .btn-orange { background: rgba(255, 171, 0, 0.14); color: var(--orange); border-color: rgba(255, 171, 0, 0.4); }
@@ -207,7 +190,6 @@
     .btn-danger { background: rgba(255, 59, 59, 0.14); color: #ff6b6b; border-color: rgba(255, 59, 59, 0.4); }
     .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 9px; }
 
-    /* MEMBER CARDS */
     .member-card {
       background: var(--surface); backdrop-filter: blur(12px);
       border: 1px solid var(--border); border-radius: var(--radius);
@@ -239,7 +221,6 @@
     }
     .att-toggle.present { background: var(--green); color: #04210f; border-color: var(--green); }
 
-    /* MODAL */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,0.82);
       display: none; align-items: center; justify-content: center; padding: 14px;
@@ -256,7 +237,6 @@
     label { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 5px; }
     .modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
 
-    /* PUBLIC VIEWS (?join=1 and ?attend=1) */
     .public-view { display: none; max-width: 520px; margin: 28px auto; padding: 16px; }
     .join-hero { text-align: center; margin-bottom: 20px; }
     .join-hero h2 { font-size: 28px; font-weight: 900; text-transform: uppercase; margin-top: 10px; }
@@ -293,7 +273,7 @@
       </div>
       <div>
         <label>WhatsApp / Phone Number *</label>
-        <input type="tel" id="pubPhone" required placeholder="10 digit mobile number" />
+        <input type="tel" inputmode="numeric" id="pubPhone" required placeholder="10 digit mobile number" />
       </div>
       <div class="form-row">
         <div>
@@ -346,7 +326,7 @@
     <form class="form-grid" onsubmit="submitPublicAttendance(event)">
       <div>
         <label>Apna Registered Phone Number Daalo *</label>
-        <input type="tel" id="attPhoneInput" required placeholder="10 digit mobile number" style="font-size:22px; text-align:center; letter-spacing:2px; padding:16px;" />
+        <input type="tel" inputmode="numeric" id="attPhoneInput" required placeholder="10 digit mobile number" style="font-size:22px; text-align:center; letter-spacing:2px; padding:16px;" />
       </div>
       <button type="submit" id="attSubmitBtn" class="btn btn-primary" style="width:100%; padding:16px; font-size:17px;">
         ✓ MARK PRESENT TODAY
@@ -358,7 +338,7 @@
     <div id="attResIcon" style="font-size:56px; margin-bottom:10px;">✅</div>
     <h3 id="attResHeading" style="font-size:24px; font-weight:900;">ATTENDANCE MARKED!</h3>
     <div id="attResDetails" style="margin-top:14px; font-size:16px; font-weight:700; line-height:1.7;"></div>
-    <button class="btn btn-ghost" style="margin-top:22px;" onclick="resetPublicAttendance()">Dusre Member Ki Lagao</button>
+    <button class="btn btn-ghost" style="margin-top:22px;" onclick="resetPublicAttendance()">Dobara Try / Dusra Member</button>
   </div>
 </div>
 
@@ -373,7 +353,7 @@
         <h1 id="gymNameTitle">GYM MANAGER</h1>
         <div class="sync-badge">
           <span class="dot orange" id="syncDot"></span>
-          <span id="syncText">Auto-Sync (4s)</span>
+          <span id="syncText">Auto-Sync (1s)</span>
         </div>
       </div>
     </div>
@@ -616,7 +596,7 @@
       <div class="form-row">
         <div>
           <label>Phone Number *</label>
-          <input type="tel" id="mPhone" required placeholder="10 digit" />
+          <input type="tel" inputmode="numeric" id="mPhone" required placeholder="10 digit" />
         </div>
         <div>
           <label>Trainer (Optional)</label>
@@ -766,8 +746,8 @@
 <script>
   const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx03QTUoGcUNDnwi5x9997lyukMXrwDA0IrQXwF52YlA9syB3GIuShgE3eOpB1PK04j/exec";
 
-  const STORAGE_KEY = "gym_manager_pro_v4";
-  const CONFIG_KEY = "gym_manager_pro_cfg_v4";
+  const STORAGE_KEY = "gym_manager_pro_v5";
+  const CONFIG_KEY = "gym_manager_pro_cfg_v5";
   const SAVED_MEMBER_PHONE_KEY = "gym_member_self_phone";
 
   let state = { members: [], payments: [], attendance: [], requests: [] };
@@ -787,7 +767,7 @@
     if (!dateStr) return "-";
     const parts = String(dateStr).split("-");
     if (parts.length !== 3) return dateStr;
-    return `${parts[2]}/${parts[1]}/${parts[0]}`; // DD/MM/YYYY
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
   }
 
   function addMonths(dateStr, months) {
@@ -853,10 +833,10 @@
     if (!dot || !txt) return;
     if (syncing) { dot.className = "dot orange"; txt.textContent = "Syncing..."; }
     else if (err || !navigator.onLine) { dot.className = "dot red"; txt.textContent = "Offline"; }
-    else { dot.className = "dot green"; txt.textContent = "Live Auto-Sync (4s)"; }
+    else { dot.className = "dot green"; txt.textContent = "Live Auto-Sync (1s)"; }
   }
 
-  // ====== 4-SECOND AUTO-SYNC ======
+  // ====== 1-SECOND AUTO-SYNC (WITH OVERLAP PROTECTION) ======
   async function syncFromCloud(showMsg = false) {
     if (isSyncing || isPosting) return;
     if (!navigator.onLine) {
@@ -867,7 +847,7 @@
     isSyncing = true;
     if (showMsg) updateSyncStatus(true);
     try {
-      const res = await fetch(config.scriptUrl);
+      const res = await fetch(config.scriptUrl, { redirect: "follow" });
       const data = await res.json();
       if (data.status === "success") {
         const newStr = JSON.stringify({
@@ -893,22 +873,31 @@
 
   async function postToCloud(payload) {
     saveLocal();
-    if (!navigator.onLine) { updateSyncStatus(false, true); showToast("Offline: Net aate hi sync hoga"); return null; }
+    if (!navigator.onLine) {
+      updateSyncStatus(false, true);
+      return { status: "error", message: "Internet band hai. Net on karke try karo." };
+    }
     isPosting = true;
     updateSyncStatus(true);
     try {
       const res = await fetch(config.scriptUrl, {
         method: "POST",
+        redirect: "follow",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-      const data = await res.json();
+      const text = await res.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch (parseErr) {
+        throw new Error("Server se invalid response aaya. Apps Script deploy check karo.");
+      }
       updateSyncStatus(false, false);
       return data;
     } catch (e) {
       updateSyncStatus(false, true);
-      showToast("Sheet Save Error");
-      return null;
+      return { status: "error", message: e.message || "Network error aaya." };
     } finally {
       isPosting = false;
     }
@@ -932,43 +921,77 @@
 
   function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
-  // ====== PUBLIC QR SELF-ATTENDANCE (?attend=1) ======
+  // ====== FIXED PUBLIC QR SELF-ATTENDANCE (?attend=1) ======
   async function submitPublicAttendance(e) {
     e.preventDefault();
-    const phone = document.getElementById("attPhoneInput").value.trim();
+    const rawPhone = document.getElementById("attPhoneInput").value.trim();
+    const digits = rawPhone.replace(/\D/g, "");
+    if (digits.length < 10) {
+      showToast("Poora 10 digit phone number daalo");
+      return;
+    }
+
     const btn = document.getElementById("attSubmitBtn");
-    btn.disabled = true; btn.textContent = "CHECKING...";
+    btn.disabled = true;
+    btn.textContent = "MARKING...";
 
-    const res = await postToCloud({ action: "markAttendanceByPhone", phone, date: todayStr() });
-    btn.disabled = false; btn.textContent = "✓ MARK PRESENT TODAY";
-    if (!res) { showToast("Internet check karke dobara try karo"); return; }
+    const res = await postToCloud({
+      action: "markAttendanceByPhone",
+      phone: digits,
+      date: todayStr()
+    });
 
-    document.getElementById("pubAttendFormCard").style.display = "none";
-    document.getElementById("pubAttendResultCard").style.display = "block";
+    btn.disabled = false;
+    btn.textContent = "✓ MARK PRESENT TODAY";
+
+    const formCard = document.getElementById("pubAttendFormCard");
+    const resCard = document.getElementById("pubAttendResultCard");
     const icon = document.getElementById("attResIcon");
     const heading = document.getElementById("attResHeading");
     const details = document.getElementById("attResDetails");
 
+    formCard.style.display = "none";
+    resCard.style.display = "block";
+
+    // Handle server / deployment / network error cleanly
+    if (!res || res.status === "error") {
+      icon.textContent = "⚠️";
+      heading.textContent = "SUBMIT NAHI HUA";
+      heading.style.color = "var(--red)";
+      const errMsg = (res && res.message === "Unknown action")
+        ? "Apps Script me 'New Version' deploy nahi hua hai. Admin se Apps Script redeploy karwayein."
+        : (res && res.message ? res.message : "Network error. Dobara try karo.");
+      details.innerHTML = `<div style="color:var(--muted);">${errMsg}</div>`;
+      return;
+    }
+
     if (res.status === "not_found") {
-      icon.textContent = "❌"; heading.textContent = "NUMBER NOT FOUND"; heading.style.color = "var(--red)";
+      icon.textContent = "❌";
+      heading.textContent = "NUMBER NOT FOUND";
+      heading.style.color = "var(--red)";
       details.innerHTML = `<div style="color:var(--muted);">${res.message}</div>`;
       return;
     }
 
-    localStorage.setItem(SAVED_MEMBER_PHONE_KEY, phone);
-    const m = res.member;
+    localStorage.setItem(SAVED_MEMBER_PHONE_KEY, digits.slice(-10));
+    const m = res.member || {};
     const st = getStatus(m.expiryDate);
+
     if (res.status === "already_marked") {
-      icon.textContent = "👍"; heading.textContent = "AAJ KI ATTENDANCE LAG CHUKI HAI"; heading.style.color = "var(--orange)";
+      icon.textContent = "👍";
+      heading.textContent = "AAJ KI ATTENDANCE LAG CHUKI HAI";
+      heading.style.color = "var(--orange)";
     } else {
-      icon.textContent = "✅"; heading.textContent = "WELCOME, " + m.name.toUpperCase() + "!"; heading.style.color = "var(--green)";
+      icon.textContent = "✅";
+      heading.textContent = "WELCOME, " + String(m.name || "MEMBER").toUpperCase() + "!";
+      heading.style.color = "var(--green)";
     }
 
     details.innerHTML = `
-      <div style="font-size:20px; color:#fff; margin-bottom:6px;">${m.name}</div>
+      <div style="font-size:20px; color:#fff; margin-bottom:6px;">${m.name || ""}</div>
       <div>Status: <span class="badge ${st.color}">${st.label}</span></div>
       <div style="margin-top:8px; color:var(--muted);">Valid Till: <strong style="color:#fff;">${formatDateIN(m.expiryDate)}</strong></div>
-      ${m.pendingAmount > 0 ? `<div style="margin-top:8px; color:var(--red);">⚠ Pending Fees: ₹${m.pendingAmount}</div>` : ""}
+      ${Number(m.pendingAmount) > 0 ? `<div style="margin-top:8px; color:var(--red);">⚠ Pending Fees: ₹${m.pendingAmount}</div>` : ""}
     `;
   }
 
@@ -999,7 +1022,9 @@
     if (res && res.status === "success") {
       document.getElementById("pubFormCard").style.display = "none";
       document.getElementById("pubSuccessCard").style.display = "block";
-    } else showToast("Dobara try karo");
+    } else {
+      showToast((res && res.message) ? res.message : "Dobara try karo");
+    }
   }
 
   function resetPublicForm() {
@@ -1518,12 +1543,12 @@
     renderAll();
     syncFromCloud(false);
 
-    // Har 4 second me auto-sync
+    // Har 1 second me auto-sync
     setInterval(() => {
       if (document.visibilityState === "visible") {
         syncFromCloud(false);
       }
-    }, 4000);
+    }, 1000);
 
     window.addEventListener("online", () => syncFromCloud(false));
     window.addEventListener("offline", () => updateSyncStatus(false, true));
