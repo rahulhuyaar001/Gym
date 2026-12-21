@@ -6,19 +6,21 @@
   <title>GYM MANAGER PRO</title>
   <style>
     :root {
-      --bg: #07080b;
-      --surface: #12151d;
-      --surface-2: #191d28;
+      --bg: #07080c;
+      --surface: rgba(15, 18, 26, 0.84);
+      --surface-2: rgba(24, 29, 41, 0.88);
+      --surface-solid: #11151f;
       --border: rgba(255, 255, 255, 0.12);
       --text: #ffffff;
-      --muted: #a1a8b8;
-      --accent: #ff2e2e;
+      --muted: #a6b0c3;
+      --accent: #ef233c;
       --accent-dark: #b91c1c;
       --green: #00e676;
       --orange: #ffab00;
-      --red: #ff3d3d;
-      --blue: #2979ff;
-      --radius: 18px;
+      --red: #ff3b3b;
+      --blue: #3b82f6;
+      --radius: 16px;
+      --sidebar-w: 256px;
     }
 
     * {
@@ -28,75 +30,154 @@
     }
 
     body {
-      background: radial-gradient(circle at top right, #2a0a0d 0%, var(--bg) 42%);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(135deg, rgba(7, 8, 12, 0.86) 0%, rgba(22, 6, 10, 0.80) 50%, rgba(7, 8, 12, 0.92) 100%),
+        url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1920&q=80");
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 105px;
     }
 
-    header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(7, 8, 11, 0.92);
-      backdrop-filter: blur(16px);
-      border-bottom: 2px solid var(--border);
-      padding: 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    /* LAYOUT */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+
+    /* LEFT SIDEBAR */
+    aside.sidebar {
+      width: var(--sidebar-w);
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
+      background: rgba(10, 12, 18, 0.94);
+      backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      padding: 20px 14px;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      padding: 6px 8px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
     .brand-icon {
-      width: 46px; height: 46px; border-radius: 14px;
+      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
       background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      display: grid; place-items: center; font-weight: 900; font-size: 20px; letter-spacing: 1px;
-      box-shadow: 0 6px 20px rgba(255, 46, 46, 0.45);
+      display: grid; place-items: center; font-weight: 900; font-size: 19px;
+      box-shadow: 0 6px 20px rgba(239, 35, 60, 0.45);
     }
-    .brand h1 { font-size: 21px; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.05; }
-    .sync-badge { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .brand h1 { font-size: 18px; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase; line-height: 1.1; }
+    .sync-badge { font-size: 11px; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
     .dot.green { background: var(--green); box-shadow: 0 0 10px var(--green); }
     .dot.orange { background: var(--orange); box-shadow: 0 0 10px var(--orange); }
     .dot.red { background: var(--red); box-shadow: 0 0 10px var(--red); }
 
-    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-    .icon-btn {
-      background: var(--surface-2); border: 2px solid var(--border); color: var(--text);
-      padding: 10px 14px; border-radius: 12px; cursor: pointer; font-size: 14px; font-weight: 800;
+    .side-nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .nav-item {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 14px; border-radius: 12px; cursor: pointer;
+      font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;
+      transition: all 0.15s ease;
     }
-    .icon-btn.qr-btn {
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      border-color: var(--accent); color: #fff;
+    .nav-item .left { display: flex; align-items: center; gap: 12px; }
+    .nav-item .ico { font-size: 19px; width: 24px; text-align: center; }
+    .nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(239,35,60,0.22), rgba(185,28,28,0.12));
+      border-color: rgba(239,35,60,0.5);
+      color: #fff;
     }
-    .icon-btn:active { transform: scale(0.95); }
+    .nav-pill {
+      background: var(--accent); color: #fff; font-size: 11px; font-weight: 900;
+      padding: 2px 8px; border-radius: 999px; display: none;
+    }
 
-    main { max-width: 980px; margin: 0 auto; padding: 18px 16px; }
+    .side-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px; display: grid; gap: 8px;
+    }
+
+    /* MAIN AREA */
+    .main-wrap {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      display: flex; flex-direction: column;
+    }
+
+    header.topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(10, 12, 18, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .menu-toggle {
+      display: none; background: var(--surface-2); border: 1px solid var(--border);
+      color: #fff; width: 42px; height: 42px; border-radius: 10px;
+      font-size: 20px; cursor: pointer;
+    }
+    .page-title { font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px; }
+    .top-actions { display: flex; gap: 8px; align-items: center; }
+
+    .sidebar-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 45; background: rgba(0,0,0,0.65);
+    }
+
+    @media (max-width: 860px) {
+      aside.sidebar { transform: translateX(-100%); }
+      aside.sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .main-wrap { margin-left: 0; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+      header.topbar { padding: 12px 14px; }
+      .page-title { font-size: 17px; }
+    }
+
+    main { max-width: 1060px; width: 100%; margin: 0 auto; padding: 20px 18px 90px; }
     .section { display: none; }
     .section.active { display: block; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
-    @media (min-width: 720px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    /* STATS */
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
+    @media (min-width: 760px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
     .stat-card {
-      background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);
-      padding: 18px 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; box-shadow: 0 10px 28px rgba(0,0,0,0.4);
     }
-    .stat-label { font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px; }
-    .stat-value { font-size: 30px; font-weight: 900; line-height: 1.1; }
+    .stat-label { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px; }
+    .stat-value { font-size: 28px; font-weight: 900; line-height: 1.1; }
     .stat-value.green { color: var(--green); }
     .stat-value.orange { color: var(--orange); }
     .stat-value.red { color: var(--red); }
 
     .card {
-      background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: var(--radius);
       padding: 18px; margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
     }
     .card-title {
-      font-size: 17px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4px;
-      margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px;
+      margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
 
+    /* INPUTS & CHIPS */
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     input, select, textarea {
-      background: #0b0d13; border: 2px solid var(--border); color: var(--text);
-      padding: 14px 15px; border-radius: 14px; font-size: 16px; font-weight: 700; outline: none; width: 100%;
+      background: rgba(8, 10, 15, 0.9); border: 1px solid var(--border); color: var(--text);
+      padding: 12px 14px; border-radius: 12px; font-size: 15px; font-weight: 700; outline: none; width: 100%;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     .toolbar input { flex: 1 1 220px; }
@@ -104,130 +185,104 @@
 
     .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
     .chip {
-      background: var(--surface-2); border: 2px solid var(--border); color: var(--muted);
-      padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 800;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+      padding: 9px 15px; border-radius: 999px; font-size: 13px; font-weight: 800;
       cursor: pointer; white-space: nowrap;
     }
     .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
+    /* BUTTONS */
     .btn {
-      border: 2px solid transparent; border-radius: 12px; padding: 12px 16px;
-      font-size: 15px; font-weight: 800; cursor: pointer;
+      border: 1px solid transparent; border-radius: 11px; padding: 11px 15px;
+      font-size: 14px; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       text-transform: uppercase; letter-spacing: 0.3px;
     }
     .btn:active { transform: scale(0.96); }
     .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; }
-    .btn-green { background: rgba(0, 230, 118, 0.16); color: var(--green); border-color: rgba(0, 230, 118, 0.45); }
-    .btn-orange { background: rgba(255, 171, 0, 0.16); color: var(--orange); border-color: rgba(255, 171, 0, 0.45); }
-    .btn-blue { background: rgba(41, 121, 255, 0.18); color: #69a7ff; border-color: rgba(41, 121, 255, 0.45); }
+    .btn-green { background: rgba(0, 230, 118, 0.14); color: var(--green); border-color: rgba(0, 230, 118, 0.4); }
+    .btn-orange { background: rgba(255, 171, 0, 0.14); color: var(--orange); border-color: rgba(255, 171, 0, 0.4); }
+    .btn-blue { background: rgba(59, 130, 246, 0.16); color: #60a5fa; border-color: rgba(59, 130, 246, 0.4); }
     .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border); }
-    .btn-danger { background: rgba(255, 61, 61, 0.16); color: #ff6b6b; border-color: rgba(255, 61, 61, 0.45); }
-    .btn-sm { padding: 9px 13px; font-size: 13px; border-radius: 10px; }
+    .btn-danger { background: rgba(255, 59, 59, 0.14); color: #ff6b6b; border-color: rgba(255, 59, 59, 0.4); }
+    .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 9px; }
 
+    /* MEMBER CARDS */
     .member-card {
-      background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: var(--radius);
       padding: 16px; margin-bottom: 12px;
     }
     .member-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .member-name { font-size: 20px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+    .member-name { font-size: 19px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
     .member-meta { font-size: 14px; font-weight: 600; color: var(--muted); margin-top: 6px; line-height: 1.6; }
     .badge {
-      font-size: 13px; font-weight: 900; padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 900; padding: 4px 11px; border-radius: 999px;
       white-space: nowrap; text-transform: uppercase;
     }
-    .badge.green { background: rgba(0,230,118,0.18); color: var(--green); }
-    .badge.orange { background: rgba(255,171,0,0.18); color: var(--orange); }
-    .badge.red { background: rgba(255,61,61,0.2); color: #ff6b6b; }
+    .badge.green { background: rgba(0,230,118,0.16); color: var(--green); }
+    .badge.orange { background: rgba(255,171,0,0.16); color: var(--orange); }
+    .badge.red { background: rgba(255,59,59,0.2); color: #ff6b6b; }
     .member-actions {
       display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 12px;
-      border-top: 2px solid var(--border);
+      border-top: 1px solid var(--border);
     }
 
     .att-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 14px 16px; background: var(--surface-2); border: 2px solid var(--border);
-      border-radius: 14px; margin-bottom: 10px;
+      padding: 14px 16px; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 13px; margin-bottom: 10px;
     }
     .att-toggle {
-      padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 900; cursor: pointer;
-      border: 2px solid var(--border); background: #0b0d13; color: var(--muted); text-transform: uppercase;
+      padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 900; cursor: pointer;
+      border: 1px solid var(--border); background: #0b0d13; color: var(--muted); text-transform: uppercase;
     }
     .att-toggle.present { background: var(--green); color: #04210f; border-color: var(--green); }
 
-    .fab {
-      position: fixed; right: 18px; bottom: 94px; z-index: 45;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff;
-      border: none; border-radius: 999px; padding: 16px 22px; font-size: 16px; font-weight: 900;
-      text-transform: uppercase; letter-spacing: 0.5px;
-      box-shadow: 0 12px 28px rgba(255, 46, 46, 0.5); cursor: pointer;
-    }
-
-    nav.bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
-      background: rgba(12, 14, 20, 0.96); backdrop-filter: blur(16px);
-      border-top: 2px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      padding: 10px 4px;
-    }
-    .nav-btn {
-      background: none; border: none; color: var(--muted); position: relative;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      font-size: 12px; font-weight: 800; cursor: pointer; padding: 4px; text-transform: uppercase;
-    }
-    .nav-btn.active { color: var(--accent); }
-    .nav-btn span.ico { font-size: 22px; }
-    .nav-pill {
-      position: absolute; top: 0; right: 14%;
-      background: var(--accent); color: #fff; font-size: 11px; font-weight: 900;
-      padding: 2px 6px; border-radius: 999px; display: none;
-    }
-
+    /* MODAL */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.82);
+      position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,0.82);
       display: none; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--surface); border: 2px solid var(--border); border-radius: 20px;
+      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px;
       width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; padding: 20px;
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .modal-head h3 { font-size: 20px; font-weight: 900; text-transform: uppercase; }
+    .modal-head h3 { font-size: 19px; font-weight: 900; text-transform: uppercase; }
     .form-grid { display: grid; gap: 12px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 6px; }
+    label { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 5px; }
     .modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
 
     /* PUBLIC VIEWS (?join=1 and ?attend=1) */
-    .public-view {
-      display: none; max-width: 520px; margin: 28px auto; padding: 16px;
-    }
+    .public-view { display: none; max-width: 520px; margin: 28px auto; padding: 16px; }
     .join-hero { text-align: center; margin-bottom: 20px; }
     .join-hero h2 { font-size: 28px; font-weight: 900; text-transform: uppercase; margin-top: 10px; }
     .join-hero p { font-size: 15px; color: var(--muted); font-weight: 600; margin-top: 6px; }
 
     .qr-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .qr-box { background: #ffffff; padding: 16px; border-radius: 16px; display: inline-block; margin: 12px auto; }
+    .qr-box { background: #ffffff; padding: 14px; border-radius: 16px; display: inline-block; margin: 12px auto; }
     .qr-box img { display: block; width: 230px; height: 230px; }
 
     .toast {
-      position: fixed; top: 82px; left: 50%; transform: translateX(-50%); z-index: 90;
-      background: #111827; color: #fff; padding: 12px 20px; border-radius: 999px;
-      font-size: 15px; font-weight: 800; border: 2px solid var(--accent);
-      display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.5); white-space: nowrap;
+      position: fixed; top: 20px; right: 20px; z-index: 95;
+      background: #111827; color: #fff; padding: 12px 18px; border-radius: 12px;
+      font-size: 14px; font-weight: 800; border: 2px solid var(--accent);
+      display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
     }
-    .empty { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 15px; font-weight: 700; }
+    .empty { text-align: center; color: var(--muted); padding: 26px 12px; font-size: 14px; font-weight: 700; }
   </style>
 </head>
 <body>
 
-<!-- ==================== 1. PUBLIC SELF-JOIN SCREEN (?join=1) ==================== -->
+<!-- ==================== 1. PUBLIC SELF-JOIN (?join=1) ==================== -->
 <div id="publicJoinView" class="public-view">
   <div class="join-hero">
     <div class="brand-icon" style="margin:0 auto; width:64px; height:64px; font-size:26px;">GM</div>
     <h2 id="pubGymTitle">GYM JOINING FORM</h2>
-    <p>Apni details bharo — Gym Admin approve karte hi membership active ho jayegi.</p>
+    <p>Apni details bharo — Admin approve karte hi membership active ho jayegi.</p>
   </div>
 
   <div class="card" id="pubFormCard">
@@ -263,7 +318,7 @@
         <label>Koi Note (Optional)</label>
         <input type="text" id="pubNotes" placeholder="e.g. Weight loss / Muscle gain" />
       </div>
-      <button type="submit" id="pubSubmitBtn" class="btn btn-primary" style="width:100%; padding:16px; font-size:17px; margin-top:6px;">
+      <button type="submit" id="pubSubmitBtn" class="btn btn-primary" style="width:100%; padding:15px; font-size:16px;">
         SUBMIT JOINING REQUEST
       </button>
     </form>
@@ -279,7 +334,7 @@
   </div>
 </div>
 
-<!-- ==================== 2. PUBLIC SELF-ATTENDANCE SCREEN (?attend=1) ==================== -->
+<!-- ==================== 2. PUBLIC SELF-ATTENDANCE (?attend=1) ==================== -->
 <div id="publicAttendView" class="public-view">
   <div class="join-hero">
     <div class="brand-icon" style="margin:0 auto; width:64px; height:64px; font-size:26px;">✅</div>
@@ -291,9 +346,9 @@
     <form class="form-grid" onsubmit="submitPublicAttendance(event)">
       <div>
         <label>Apna Registered Phone Number Daalo *</label>
-        <input type="tel" id="attPhoneInput" required placeholder="10 digit mobile number" style="font-size:22px; text-align:center; letter-spacing:2px; padding:18px;" />
+        <input type="tel" id="attPhoneInput" required placeholder="10 digit mobile number" style="font-size:22px; text-align:center; letter-spacing:2px; padding:16px;" />
       </div>
-      <button type="submit" id="attSubmitBtn" class="btn btn-primary" style="width:100%; padding:18px; font-size:18px;">
+      <button type="submit" id="attSubmitBtn" class="btn btn-primary" style="width:100%; padding:16px; font-size:17px;">
         ✓ MARK PRESENT TODAY
       </button>
     </form>
@@ -301,169 +356,191 @@
 
   <div class="card" id="pubAttendResultCard" style="display:none; text-align:center; padding:30px 20px;">
     <div id="attResIcon" style="font-size:56px; margin-bottom:10px;">✅</div>
-    <h3 id="attResHeading" style="font-size:26px; font-weight:900;">ATTENDANCE MARKED!</h3>
+    <h3 id="attResHeading" style="font-size:24px; font-weight:900;">ATTENDANCE MARKED!</h3>
     <div id="attResDetails" style="margin-top:14px; font-size:16px; font-weight:700; line-height:1.7;"></div>
     <button class="btn btn-ghost" style="margin-top:22px;" onclick="resetPublicAttendance()">Dusre Member Ki Lagao</button>
   </div>
 </div>
 
-<!-- ==================== 3. ADMIN APP WRAPPER ==================== -->
-<div id="adminApp">
-  <header>
+<!-- ==================== 3. ADMIN APP WITH LEFT SIDEBAR ==================== -->
+<div id="adminApp" class="app-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+
+  <aside class="sidebar" id="sidebar">
     <div class="brand">
       <div class="brand-icon">GM</div>
       <div>
         <h1 id="gymNameTitle">GYM MANAGER</h1>
         <div class="sync-badge">
           <span class="dot orange" id="syncDot"></span>
-          <span id="syncText">Connecting...</span>
+          <span id="syncText">Auto-Sync (4s)</span>
         </div>
       </div>
     </div>
-    <div class="header-actions">
-      <button class="icon-btn qr-btn" onclick="openQrModal('join')">📱 QR CODES</button>
-      <button class="icon-btn" onclick="syncFromCloud(true)">↻ SYNC</button>
-      <button class="icon-btn" onclick="openSettings()">⚙</button>
+
+    <nav class="side-nav">
+      <button class="nav-item active" onclick="switchTab('dashboard', 'Dashboard', this)">
+        <span class="left"><span class="ico">📊</span>Dashboard</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('members', 'Members', this)">
+        <span class="left"><span class="ico">👥</span>Members</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('requests', 'QR Requests', this)">
+        <span class="left"><span class="ico">📲</span>QR Requests</span>
+        <span class="nav-pill" id="reqNavPill">0</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('attendance', 'Attendance', this)">
+        <span class="left"><span class="ico">✅</span>Attendance</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('payments', 'Payments & Fees', this)">
+        <span class="left"><span class="ico">💳</span>Payments</span>
+      </button>
+    </nav>
+
+    <div class="side-footer">
+      <button class="btn btn-primary" style="width:100%;" onclick="openMemberModal(); toggleSidebar(false);">+ Add Member</button>
+      <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="openQrModal('join'); toggleSidebar(false);">📱 QR Codes</button>
+      <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="openSettings(); toggleSidebar(false);">⚙ Gym Settings</button>
     </div>
-  </header>
+  </aside>
 
-  <main>
-    <!-- 1. DASHBOARD -->
-    <section id="sec-dashboard" class="section active">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">Total Members</div>
-          <div class="stat-value" id="stTotal">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Active / Expired</div>
-          <div class="stat-value"><span class="green" id="stActive">0</span> / <span class="red" id="stExpired">0</span></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Month Income</div>
-          <div class="stat-value green" id="stIncome">₹0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Pending / Present</div>
-          <div class="stat-value"><span class="orange" id="stPending">₹0</span> · <span id="stTodayAtt">0</span></div>
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="menu-toggle" onclick="toggleSidebar(true)">☰</button>
+        <div>
+          <div class="page-title" id="pageTitle">Dashboard</div>
+          <div style="font-size:12px; color:var(--muted); font-weight:700;" id="todayDateHeader"></div>
         </div>
       </div>
+      <div class="top-actions">
+        <button class="btn btn-ghost btn-sm" onclick="openQrModal('join')">📱 QR</button>
+        <button class="btn btn-primary btn-sm" onclick="openMemberModal()">+ Add</button>
+      </div>
+    </header>
 
-      <div class="card" id="dashReqCard" style="display:none; border-color:var(--accent);">
-        <div class="card-title">
-          <span>🔔 Nayi QR Joining Requests</span>
-          <span class="badge red" id="dashReqCount">0</span>
+    <main>
+      <!-- 1. DASHBOARD -->
+      <section id="sec-dashboard" class="section active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Members</div>
+            <div class="stat-value" id="stTotal">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Active / Expired</div>
+            <div class="stat-value"><span class="green" id="stActive">0</span> / <span class="red" id="stExpired">0</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Month Income</div>
+            <div class="stat-value green" id="stIncome">₹0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pending / Present</div>
+            <div class="stat-value"><span class="orange" id="stPending">₹0</span> · <span id="stTodayAtt">0</span></div>
+          </div>
         </div>
-        <div id="dashReqList"></div>
-      </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>⚠ 7 Din Me Expire Hone Wale</span>
-          <span class="badge orange" id="expSoonCount">0</span>
+        <div class="card" id="dashReqCard" style="display:none; border-color:var(--accent);">
+          <div class="card-title">
+            <span>🔔 Nayi QR Joining Requests</span>
+            <span class="badge red" id="dashReqCount">0</span>
+          </div>
+          <div id="dashReqList"></div>
         </div>
-        <div id="dashExpiringList"></div>
-      </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>💰 Pending Fees Baki Hai</span>
-          <span class="badge red" id="dashPendingCount">0</span>
+        <div class="card">
+          <div class="card-title">
+            <span>⚠ 7 Din Me Expire Hone Wale</span>
+            <span class="badge orange" id="expSoonCount">0</span>
+          </div>
+          <div id="dashExpiringList"></div>
         </div>
-        <div id="dashPendingList"></div>
-      </div>
-    </section>
 
-    <!-- 2. MEMBERS -->
-    <section id="sec-members" class="section">
-      <div class="toolbar">
-        <input type="text" id="searchInput" placeholder="Naam, phone ya trainer search karo..." oninput="renderMembers()" />
-        <select id="trainerFilter" onchange="renderMembers()">
-          <option value="">All Trainers</option>
-        </select>
-      </div>
-      <div class="chips" id="filterChips">
-        <button class="chip active" onclick="setFilter('all', this)">ALL</button>
-        <button class="chip" onclick="setFilter('active', this)">🟢 ACTIVE</button>
-        <button class="chip" onclick="setFilter('soon', this)">🟠 7 DIN ME EXPIRE</button>
-        <button class="chip" onclick="setFilter('expired', this)">🔴 EXPIRED</button>
-        <button class="chip" onclick="setFilter('pending', this)">💰 PENDING</button>
-      </div>
-      <div id="membersList"></div>
-    </section>
-
-    <!-- 3. REQUESTS -->
-    <section id="sec-requests" class="section">
-      <div class="card">
-        <div class="card-title">
-          <span>📲 QR Self-Joining Requests</span>
-          <button class="btn btn-primary btn-sm" onclick="openQrModal('join')">Join QR</button>
+        <div class="card">
+          <div class="card-title">
+            <span>💰 Pending Fees Baki Hai</span>
+            <span class="badge red" id="dashPendingCount">0</span>
+          </div>
+          <div id="dashPendingList"></div>
         </div>
-        <p style="font-size:14px; color:var(--muted); font-weight:600;">
-          Members QR scan karke jo details bharenge wo yahan dikhengi. Aap bas <strong>Approve</strong> dabao.
-        </p>
-      </div>
-      <div id="requestsList"></div>
-    </section>
+      </section>
 
-    <!-- 4. ATTENDANCE -->
-    <section id="sec-attendance" class="section">
-      <div class="card">
-        <div class="card-title">
-          <span>✅ Attendance Register</span>
-          <button class="btn btn-green btn-sm" onclick="openQrModal('attend')">📱 Attendance QR</button>
+      <!-- 2. MEMBERS -->
+      <section id="sec-members" class="section">
+        <div class="toolbar">
+          <input type="text" id="searchInput" placeholder="Naam, phone ya trainer search karo..." oninput="renderMembers()" />
+          <select id="trainerFilter" onchange="renderMembers()">
+            <option value="">All Trainers</option>
+          </select>
         </div>
-        <div class="toolbar" style="margin-bottom:0;">
-          <input type="date" id="attDate" onchange="renderAttendance()" />
-          <input type="text" id="attSearch" placeholder="Member dhundo..." oninput="renderAttendance()" />
+        <div class="chips" id="filterChips">
+          <button class="chip active" onclick="setFilter('all', this)">ALL</button>
+          <button class="chip" onclick="setFilter('active', this)">🟢 ACTIVE</button>
+          <button class="chip" onclick="setFilter('soon', this)">🟠 7 DIN ME EXPIRE</button>
+          <button class="chip" onclick="setFilter('expired', this)">🔴 EXPIRED</button>
+          <button class="chip" onclick="setFilter('pending', this)">💰 PENDING</button>
         </div>
-        <div style="margin-top:12px; font-size:16px; font-weight:800; color:var(--muted);">
-          Present: <strong style="color:var(--green); font-size:20px;" id="attCountLabel">0</strong>
+        <div id="membersList"></div>
+      </section>
+
+      <!-- 3. REQUESTS -->
+      <section id="sec-requests" class="section">
+        <div class="card">
+          <div class="card-title">
+            <span>📲 QR Self-Joining Requests</span>
+            <button class="btn btn-primary btn-sm" onclick="openQrModal('join')">Show Join QR</button>
+          </div>
+          <p style="font-size:14px; color:var(--muted); font-weight:600;">
+            Members QR scan karke jo details bharenge wo yahan dikhengi. Aap bas <strong>Approve</strong> dabao.
+          </p>
         </div>
-      </div>
-      <div id="attendanceList"></div>
-    </section>
+        <div id="requestsList"></div>
+      </section>
 
-    <!-- 5. PAYMENTS -->
-    <section id="sec-payments" class="section">
-      <div class="toolbar">
-        <input type="text" id="paySearch" placeholder="Member naam ya phone se payment dhundo..." oninput="renderPayments()" />
-      </div>
-      <div id="paymentsList"></div>
-    </section>
-  </main>
+      <!-- 4. ATTENDANCE -->
+      <section id="sec-attendance" class="section">
+        <div class="card">
+          <div class="card-title">
+            <span>✅ Attendance Register</span>
+            <button class="btn btn-green btn-sm" onclick="openQrModal('attend')">📱 Attendance QR</button>
+          </div>
+          <div class="toolbar" style="margin-bottom:0;">
+            <input type="date" id="attDate" onchange="renderAttendance()" />
+            <input type="text" id="attSearch" placeholder="Member dhundo..." oninput="renderAttendance()" />
+          </div>
+          <div style="margin-top:12px; font-size:15px; font-weight:800; color:var(--muted);">
+            Selected Date (<span id="attDateIN"></span>) Present:
+            <strong style="color:var(--green); font-size:19px;" id="attCountLabel">0</strong>
+          </div>
+        </div>
+        <div id="attendanceList"></div>
+      </section>
 
-  <button class="fab" onclick="openMemberModal()">+ ADD MEMBER</button>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('dashboard', this)"><span class="ico">📊</span>Home</button>
-    <button class="nav-btn" onclick="switchTab('members', this)"><span class="ico">👥</span>Members</button>
-    <button class="nav-btn" onclick="switchTab('requests', this)">
-      <span class="ico">📲</span>Requests
-      <span class="nav-pill" id="reqNavPill">0</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('attendance', this)"><span class="ico">✅</span>Attend</button>
-    <button class="nav-btn" onclick="switchTab('payments', this)"><span class="ico">💳</span>Fees</button>
-  </nav>
+      <!-- 5. PAYMENTS -->
+      <section id="sec-payments" class="section">
+        <div class="toolbar">
+          <input type="text" id="paySearch" placeholder="Member naam ya phone se payment dhundo..." oninput="renderPayments()" />
+        </div>
+        <div id="paymentsList"></div>
+      </section>
+    </main>
+  </div>
 </div>
 
-<!-- QR CODE MODAL (JOIN + ATTENDANCE) -->
+<!-- QR CODE MODAL -->
 <div class="modal-backdrop" id="qrModal">
   <div class="modal" style="text-align:center;">
     <div class="modal-head">
-      <h3 id="qrModalTitle">GYM QR CODES</h3>
+      <h3>GYM QR CODES</h3>
       <button class="btn btn-ghost btn-sm" onclick="closeModal('qrModal')">✕</button>
     </div>
-
     <div class="qr-tabs">
       <button class="btn btn-sm btn-primary" id="qrTabJoin" onclick="switchQrMode('join')">🆕 Joining QR</button>
       <button class="btn btn-sm btn-ghost" id="qrTabAttend" onclick="switchQrMode('attend')">✅ Attendance QR</button>
     </div>
-
     <p id="qrDesc" style="font-size:14px; color:var(--muted); font-weight:700;"></p>
-    <div class="qr-box">
-      <img id="qrImg" alt="Gym QR Code" />
-    </div>
+    <div class="qr-box"><img id="qrImg" alt="Gym QR Code" /></div>
     <div style="text-align:left; margin-top:8px;">
       <label>Live Link</label>
       <input type="url" id="qrLinkInput" oninput="updateQrPreview()" />
@@ -689,18 +766,28 @@
 <script>
   const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx03QTUoGcUNDnwi5x9997lyukMXrwDA0IrQXwF52YlA9syB3GIuShgE3eOpB1PK04j/exec";
 
-  const STORAGE_KEY = "gym_manager_bold_v3";
-  const CONFIG_KEY = "gym_manager_bold_cfg_v3";
+  const STORAGE_KEY = "gym_manager_pro_v4";
+  const CONFIG_KEY = "gym_manager_pro_cfg_v4";
   const SAVED_MEMBER_PHONE_KEY = "gym_member_self_phone";
 
   let state = { members: [], payments: [], attendance: [], requests: [] };
   let config = { gymName: "GYM MANAGER", scriptUrl: DEFAULT_SCRIPT_URL };
   let currentFilter = "all";
   let activeQrMode = "join";
+  let isSyncing = false;
+  let isPosting = false;
 
+  // ====== INDIAN DATE FORMAT (DD/MM/YYYY) ======
   function todayStr() {
     const d = new Date();
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function formatDateIN(dateStr) {
+    if (!dateStr) return "-";
+    const parts = String(dateStr).split("-");
+    if (parts.length !== 3) return dateStr;
+    return `${parts[2]}/${parts[1]}/${parts[0]}`; // DD/MM/YYYY
   }
 
   function addMonths(dateStr, months) {
@@ -720,13 +807,6 @@
     if (d < 0) return { code: "expired", label: "EXPIRED", color: "red", days: d };
     if (d <= 7) return { code: "soon", label: d === 0 ? "AAJ EXPIRE" : d + " DIN BAKI", color: "orange", days: d };
     return { code: "active", label: "ACTIVE (" + d + "D)", color: "green", days: d };
-  }
-
-  function formatDateIN(dateStr) {
-    if (!dateStr) return "-";
-    const [y, m, d] = String(dateStr).split("-");
-    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    return `${d} ${months[Number(m) - 1] || m} ${y}`;
   }
 
   function cleanPhone(phone) {
@@ -764,6 +844,7 @@
     document.getElementById("gymNameTitle").textContent = config.gymName;
     document.getElementById("pubGymTitle").textContent = config.gymName + " — JOINING";
     document.getElementById("pubAttendTitle").textContent = config.gymName + " — ATTENDANCE";
+    document.getElementById("todayDateHeader").textContent = "Date: " + formatDateIN(todayStr());
   }
 
   function updateSyncStatus(syncing = false, err = false) {
@@ -771,40 +852,49 @@
     const txt = document.getElementById("syncText");
     if (!dot || !txt) return;
     if (syncing) { dot.className = "dot orange"; txt.textContent = "Syncing..."; }
-    else if (err || !navigator.onLine) { dot.className = "dot red"; txt.textContent = "Offline / Error"; }
-    else { dot.className = "dot green"; txt.textContent = "Google Sheet Live"; }
+    else if (err || !navigator.onLine) { dot.className = "dot red"; txt.textContent = "Offline"; }
+    else { dot.className = "dot green"; txt.textContent = "Live Auto-Sync (4s)"; }
   }
 
-  // ====== CLOUD SYNC ======
+  // ====== 4-SECOND AUTO-SYNC ======
   async function syncFromCloud(showMsg = false) {
+    if (isSyncing || isPosting) return;
     if (!navigator.onLine) {
       updateSyncStatus(false, true);
       if (showMsg) showToast("Internet band hai");
       return;
     }
-    updateSyncStatus(true);
+    isSyncing = true;
+    if (showMsg) updateSyncStatus(true);
     try {
       const res = await fetch(config.scriptUrl);
       const data = await res.json();
       if (data.status === "success") {
-        state.members = data.members || [];
-        state.payments = data.payments || [];
-        state.attendance = data.attendance || [];
-        state.requests = data.requests || [];
-        saveLocal();
-        renderAll();
+        const newStr = JSON.stringify({
+          members: data.members || [],
+          payments: data.payments || [],
+          attendance: data.attendance || [],
+          requests: data.requests || []
+        });
+        if (newStr !== JSON.stringify(state)) {
+          state = JSON.parse(newStr);
+          saveLocal();
+          renderAll();
+        }
         updateSyncStatus(false, false);
         if (showMsg) showToast("Google Sheet Sync Ho Gaya!");
-      } else throw new Error(data.message);
+      }
     } catch (e) {
       updateSyncStatus(false, true);
-      if (showMsg) showToast("Sync Fail — New Version Deploy Check Karo");
+    } finally {
+      isSyncing = false;
     }
   }
 
   async function postToCloud(payload) {
     saveLocal();
-    if (!navigator.onLine) { updateSyncStatus(false, true); showToast("Offline: Net aate hi Sync dabana"); return null; }
+    if (!navigator.onLine) { updateSyncStatus(false, true); showToast("Offline: Net aate hi sync hoga"); return null; }
+    isPosting = true;
     updateSyncStatus(true);
     try {
       const res = await fetch(config.scriptUrl, {
@@ -819,44 +909,48 @@
       updateSyncStatus(false, true);
       showToast("Sheet Save Error");
       return null;
+    } finally {
+      isPosting = false;
     }
   }
+
+  // ====== SIDEBAR & NAV ======
+  function toggleSidebar(open) {
+    document.getElementById("sidebar").classList.toggle("open", open);
+    document.getElementById("sidebarBackdrop").classList.toggle("open", open);
+  }
+
+  function switchTab(tab, title, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.getElementById("sec-" + tab).classList.add("active");
+    document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    document.getElementById("pageTitle").textContent = title;
+    toggleSidebar(false);
+    renderAll();
+  }
+
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
   // ====== PUBLIC QR SELF-ATTENDANCE (?attend=1) ======
   async function submitPublicAttendance(e) {
     e.preventDefault();
     const phone = document.getElementById("attPhoneInput").value.trim();
     const btn = document.getElementById("attSubmitBtn");
-    btn.disabled = true;
-    btn.textContent = "CHECKING...";
+    btn.disabled = true; btn.textContent = "CHECKING...";
 
-    const res = await postToCloud({
-      action: "markAttendanceByPhone",
-      phone: phone,
-      date: todayStr()
-    });
+    const res = await postToCloud({ action: "markAttendanceByPhone", phone, date: todayStr() });
+    btn.disabled = false; btn.textContent = "✓ MARK PRESENT TODAY";
+    if (!res) { showToast("Internet check karke dobara try karo"); return; }
 
-    btn.disabled = false;
-    btn.textContent = "✓ MARK PRESENT TODAY";
-
-    if (!res) {
-      showToast("Internet check karke dobara try karo");
-      return;
-    }
-
-    const formCard = document.getElementById("pubAttendFormCard");
-    const resCard = document.getElementById("pubAttendResultCard");
+    document.getElementById("pubAttendFormCard").style.display = "none";
+    document.getElementById("pubAttendResultCard").style.display = "block";
     const icon = document.getElementById("attResIcon");
     const heading = document.getElementById("attResHeading");
     const details = document.getElementById("attResDetails");
 
-    formCard.style.display = "none";
-    resCard.style.display = "block";
-
     if (res.status === "not_found") {
-      icon.textContent = "❌";
-      heading.textContent = "NUMBER NOT FOUND";
-      heading.style.color = "var(--red)";
+      icon.textContent = "❌"; heading.textContent = "NUMBER NOT FOUND"; heading.style.color = "var(--red)";
       details.innerHTML = `<div style="color:var(--muted);">${res.message}</div>`;
       return;
     }
@@ -864,15 +958,10 @@
     localStorage.setItem(SAVED_MEMBER_PHONE_KEY, phone);
     const m = res.member;
     const st = getStatus(m.expiryDate);
-
     if (res.status === "already_marked") {
-      icon.textContent = "👍";
-      heading.textContent = "AAJ KI ATTENDANCE LAG CHUKI HAI";
-      heading.style.color = "var(--orange)";
+      icon.textContent = "👍"; heading.textContent = "AAJ KI ATTENDANCE LAG CHUKI HAI"; heading.style.color = "var(--orange)";
     } else {
-      icon.textContent = "✅";
-      heading.textContent = "WELCOME, " + m.name.toUpperCase() + "!";
-      heading.style.color = "var(--green)";
+      icon.textContent = "✅"; heading.textContent = "WELCOME, " + m.name.toUpperCase() + "!"; heading.style.color = "var(--green)";
     }
 
     details.innerHTML = `
@@ -894,9 +983,7 @@
   async function submitPublicJoin(e) {
     e.preventDefault();
     const btn = document.getElementById("pubSubmitBtn");
-    btn.disabled = true;
-    btn.textContent = "SUBMITTING...";
-
+    btn.disabled = true; btn.textContent = "SUBMITTING...";
     const reqObj = {
       id: "REQ_" + Date.now(),
       name: document.getElementById("pubName").value.trim(),
@@ -907,16 +994,12 @@
       notes: document.getElementById("pubNotes").value.trim(),
       createdAt: new Date().toISOString()
     };
-
     const res = await postToCloud({ action: "submitRequest", request: reqObj });
-    btn.disabled = false;
-    btn.textContent = "SUBMIT JOINING REQUEST";
+    btn.disabled = false; btn.textContent = "SUBMIT JOINING REQUEST";
     if (res && res.status === "success") {
       document.getElementById("pubFormCard").style.display = "none";
       document.getElementById("pubSuccessCard").style.display = "block";
-    } else {
-      showToast("Internet check karke dobara try karo");
-    }
+    } else showToast("Dobara try karo");
   }
 
   function resetPublicForm() {
@@ -929,52 +1012,28 @@
     document.getElementById("pubFormCard").style.display = "block";
   }
 
-  // ====== QR MODAL (JOIN & ATTENDANCE) ======
-  function openQrModal(mode = "join") {
-    switchQrMode(mode);
-    document.getElementById("qrModal").classList.add("open");
-  }
-
+  // ====== QR MODAL ======
+  function openQrModal(mode = "join") { switchQrMode(mode); document.getElementById("qrModal").classList.add("open"); }
   function switchQrMode(mode) {
     activeQrMode = mode;
     const base = window.location.href.split("?")[0];
-    const joinBtn = document.getElementById("qrTabJoin");
-    const attBtn = document.getElementById("qrTabAttend");
-
-    if (mode === "attend") {
-      joinBtn.className = "btn btn-sm btn-ghost";
-      attBtn.className = "btn btn-sm btn-primary";
-      document.getElementById("qrDesc").textContent = "Member gym aate hi ye QR scan karke apna phone number dalega aur aaj ki attendance mark ho jayegi.";
-      document.getElementById("qrLinkInput").value = base + "?attend=1";
-    } else {
-      joinBtn.className = "btn btn-sm btn-primary";
-      attBtn.className = "btn btn-sm btn-ghost";
-      document.getElementById("qrDesc").textContent = "Naya member ye QR scan karke apni details khud bhar dega, aap bas Approve kar dena.";
-      document.getElementById("qrLinkInput").value = base + "?join=1";
-    }
+    document.getElementById("qrTabJoin").className = mode === "join" ? "btn btn-sm btn-primary" : "btn btn-sm btn-ghost";
+    document.getElementById("qrTabAttend").className = mode === "attend" ? "btn btn-sm btn-primary" : "btn btn-sm btn-ghost";
+    document.getElementById("qrDesc").textContent = mode === "attend"
+      ? "Member gym aate hi ye QR scan karke apna phone number dalega aur attendance mark ho jayegi."
+      : "Naya member ye QR scan karke apni details khud bhar dega, aap bas Approve kar dena.";
+    document.getElementById("qrLinkInput").value = base + (mode === "attend" ? "?attend=1" : "?join=1");
     updateQrPreview();
   }
-
   function updateQrPreview() {
     const url = document.getElementById("qrLinkInput").value.trim();
-    document.getElementById("qrImg").src =
-      "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=" + encodeURIComponent(url);
+    document.getElementById("qrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=" + encodeURIComponent(url);
   }
-
-  function copyQrLink() {
-    navigator.clipboard.writeText(document.getElementById("qrLinkInput").value.trim());
-    showToast("QR Link Copy Ho Gaya!");
-  }
-
+  function copyQrLink() { navigator.clipboard.writeText(document.getElementById("qrLinkInput").value.trim()); showToast("QR Link Copy Ho Gaya!"); }
   function printQrPoster() {
     const qrSrc = document.getElementById("qrImg").src;
-    const subtitle = activeQrMode === "attend"
-      ? "SCAN QR FOR DAILY ATTENDANCE"
-      : "SCAN QR FOR NEW MEMBERSHIP";
-    const footer = activeQrMode === "attend"
-      ? "Scan → Apna Phone Number Daalo → Mark Present"
-      : "Scan → Details Bharo → Desk Pe Approve Karwao";
-
+    const subtitle = activeQrMode === "attend" ? "SCAN QR FOR DAILY ATTENDANCE" : "SCAN QR FOR NEW MEMBERSHIP";
+    const footer = activeQrMode === "attend" ? "Scan → Phone Number Daalo → Mark Present" : "Scan → Details Bharo → Desk Pe Approve Karwao";
     const w = window.open("", "_blank");
     w.document.write(`
       <html><body style="font-family:sans-serif;text-align:center;padding:40px;">
@@ -988,7 +1047,7 @@
     w.document.close();
   }
 
-  // ====== APPROVE / REJECT REQUEST ======
+  // ====== APPROVE / REJECT ======
   function openApproveModal(reqId) {
     const r = state.requests.find(x => String(x.id) === String(reqId));
     if (!r) return;
@@ -1001,22 +1060,18 @@
     calcApproveExpiry();
     document.getElementById("approveModal").classList.add("open");
   }
-
   function calcApproveExpiry() {
     const join = document.getElementById("apJoinDate").value;
     if (join) document.getElementById("apExpiryDate").value = addMonths(join, document.getElementById("apPlan").value);
   }
-
   async function confirmApprove(e) {
     e.preventDefault();
     const reqId = document.getElementById("apReqId").value;
     const r = state.requests.find(x => String(x.id) === String(reqId));
     if (!r) return;
-
     const totalFees = Number(document.getElementById("apTotalFees").value || 0);
     const paidAmount = Number(document.getElementById("apPaidAmount").value || 0);
     const pendingAmount = Math.max(0, totalFees - paidAmount);
-
     const memberObj = {
       id: "MEM_" + Date.now(), name: r.name, phone: r.phone, trainer: r.trainer || "",
       planMonths: Number(document.getElementById("apPlan").value),
@@ -1024,7 +1079,6 @@
       expiryDate: document.getElementById("apExpiryDate").value,
       totalFees, paidAmount, pendingAmount, createdAt: new Date().toISOString()
     };
-
     let paymentObj = null;
     if (paidAmount > 0) {
       paymentObj = {
@@ -1035,13 +1089,11 @@
       };
       state.payments.unshift(paymentObj);
     }
-
     state.members.unshift(memberObj);
     state.requests = state.requests.filter(x => String(x.id) !== String(reqId));
     closeModal("approveModal"); renderAll(); showToast("Member Approve Ho Gaya! 🎉");
     await postToCloud({ action: "approveRequest", requestId: reqId, member: memberObj, payment: paymentObj });
   }
-
   async function rejectRequest(reqId) {
     if (!confirm("Is joining request ko reject / delete karein?")) return;
     state.requests = state.requests.filter(x => String(x.id) !== String(reqId));
@@ -1049,22 +1101,12 @@
     await postToCloud({ action: "rejectRequest", requestId: reqId });
   }
 
-  // ====== NAV & MODALS ======
-  function switchTab(tab, btn) {
-    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-    document.getElementById("sec-" + tab).classList.add("active");
-    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-    if (btn) btn.classList.add("active");
-    renderAll();
-  }
-  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
+  // ====== SETTINGS & MEMBER CRUD ======
   function openSettings() {
     document.getElementById("setGymName").value = config.gymName;
     document.getElementById("setScriptUrl").value = config.scriptUrl;
     document.getElementById("settingsModal").classList.add("open");
   }
-
   function saveSettings(e) {
     e.preventDefault();
     config.gymName = document.getElementById("setGymName").value.trim() || "GYM MANAGER";
@@ -1075,7 +1117,6 @@
     syncFromCloud(true);
   }
 
-  // ====== MEMBER CRUD ======
   function openMemberModal(id = null) {
     document.getElementById("memberForm").reset();
     document.getElementById("mId").value = "";
@@ -1100,24 +1141,20 @@
     autoCalcPending();
     document.getElementById("memberModal").classList.add("open");
   }
-
   function autoCalcExpiry() {
     const join = document.getElementById("mJoinDate").value;
     if (join) document.getElementById("mExpiryDate").value = addMonths(join, document.getElementById("mPlan").value);
   }
-
   function autoCalcPending() {
     const p = Math.max(0, Number(document.getElementById("mTotalFees").value || 0) - Number(document.getElementById("mPaidAmount").value || 0));
     document.getElementById("mPendingPreview").textContent = `Pending Fees: ₹${p}`;
   }
-
   async function saveMember(e) {
     e.preventDefault();
     const id = document.getElementById("mId").value;
     const totalFees = Number(document.getElementById("mTotalFees").value || 0);
     const paidAmount = Number(document.getElementById("mPaidAmount").value || 0);
     const pendingAmount = Math.max(0, totalFees - paidAmount);
-
     const memberObj = {
       id: id || "MEM_" + Date.now(),
       name: document.getElementById("mName").value.trim(),
@@ -1128,7 +1165,6 @@
       expiryDate: document.getElementById("mExpiryDate").value,
       totalFees, paidAmount, pendingAmount, createdAt: new Date().toISOString()
     };
-
     closeModal("memberModal");
     if (id) {
       const idx = state.members.findIndex(x => String(x.id) === String(id));
@@ -1151,7 +1187,6 @@
       await postToCloud({ action: "addMember", member: memberObj, payment: paymentObj });
     }
   }
-
   async function deleteMember(id) {
     if (!confirm("Pakka is member ko delete karna hai?")) return;
     state.members = state.members.filter(x => String(x.id) !== String(id));
@@ -1171,13 +1206,11 @@
     calcRenewExpiry();
     document.getElementById("renewModal").classList.add("open");
   }
-
   function calcRenewExpiry() {
     const m = state.members.find(x => String(x.id) === String(document.getElementById("rMemberId").value));
     const base = (m && daysLeft(m.expiryDate) >= 0) ? m.expiryDate : todayStr();
     document.getElementById("rExpiryDate").value = addMonths(base, document.getElementById("rPlan").value);
   }
-
   async function confirmRenew(e) {
     e.preventDefault();
     const m = state.members.find(x => String(x.id) === String(document.getElementById("rMemberId").value));
@@ -1186,10 +1219,8 @@
     const totalFees = Number(document.getElementById("rTotalFees").value || 0);
     const paidNow = Number(document.getElementById("rPaidNow").value || 0);
     const newPending = Math.max(0, totalFees - paidNow) + Number(m.pendingAmount || 0);
-
     m.planMonths = planMonths; m.expiryDate = document.getElementById("rExpiryDate").value;
     m.totalFees = totalFees; m.paidAmount = paidNow; m.pendingAmount = newPending;
-
     const paymentObj = {
       id: "PAY_" + Date.now(), memberId: m.id, memberName: m.name, phone: m.phone,
       amount: paidNow, type: "Renewal", planMonths, date: todayStr(),
@@ -1199,7 +1230,6 @@
     closeModal("renewModal"); renderAll(); showToast("Membership Renew Ho Gayi!");
     await postToCloud({ action: "renewMember", member: m, payment: paymentObj });
   }
-
   function openPendingModal(id) {
     const m = state.members.find(x => String(x.id) === String(id));
     if (!m) return;
@@ -1209,7 +1239,6 @@
     document.getElementById("pAmount").max = m.pendingAmount;
     document.getElementById("pendingModal").classList.add("open");
   }
-
   async function confirmPayPending(e) {
     e.preventDefault();
     const m = state.members.find(x => String(x.id) === String(document.getElementById("pMemberId").value));
@@ -1217,7 +1246,6 @@
     if (!m || amt <= 0) return;
     m.paidAmount = Number(m.paidAmount || 0) + amt;
     m.pendingAmount = Math.max(0, Number(m.pendingAmount || 0) - amt);
-
     const paymentObj = {
       id: "PAY_" + Date.now(), memberId: m.id, memberName: m.name, phone: m.phone,
       amount: amt, type: "Pending Clear", planMonths: m.planMonths, date: todayStr(),
@@ -1240,7 +1268,6 @@
     renderAll();
     await postToCloud({ action: "toggleAttendance", date, memberId: m.id, memberName: m.name, present });
   }
-
   function sendWhatsAppReminder(id) {
     const m = state.members.find(x => String(x.id) === String(id));
     if (!m) return;
@@ -1252,7 +1279,6 @@
       : `Aapki ${config.gymName} membership ${formatDateIN(m.expiryDate)} ko expire ho rahi hai. Time pe renew karwa lein.`;
     window.open(`https://wa.me/${cleanPhone(m.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
-
   function sendWhatsAppReceipt(paymentId) {
     const p = state.payments.find(x => String(x.id) === String(paymentId));
     if (!p) return;
@@ -1264,7 +1290,6 @@
       `--------------------------\nThank you! Stay fit 💪`;
     window.open(`https://wa.me/${cleanPhone(p.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
-
   function openHistory(memberId) {
     const m = state.members.find(x => String(x.id) === String(memberId));
     const list = state.payments.filter(p => String(p.memberId) === String(memberId));
@@ -1272,7 +1297,7 @@
     document.getElementById("historyBody").innerHTML = list.length ? list.map(p => `
       <div class="att-row">
         <div>
-          <div style="font-weight:900; font-size:17px;">₹${p.amount} · ${p.type}</div>
+          <div style="font-weight:900; font-size:16px;">₹${p.amount} · ${p.type}</div>
           <div style="font-size:13px; color:var(--muted); font-weight:700;">${formatDateIN(p.date)} ${p.notes ? "• " + p.notes : ""}</div>
         </div>
         <button class="btn btn-green btn-sm" onclick="sendWhatsAppReceipt('${p.id}')">RECEIPT</button>
@@ -1295,12 +1320,11 @@
     pill.textContent = count;
     pill.style.display = count > 0 ? "inline-block" : "none";
 
-    const dashCard = document.getElementById("dashReqCard");
-    dashCard.style.display = count > 0 ? "block" : "none";
+    document.getElementById("dashReqCard").style.display = count > 0 ? "block" : "none";
     document.getElementById("dashReqCount").textContent = count;
 
     const html = count ? state.requests.map(r => `
-      <div class="member-card" style="border-color:rgba(255,46,46,0.45);">
+      <div class="member-card" style="border-color:rgba(239,35,60,0.5);">
         <div class="member-top">
           <div>
             <div class="member-name">🆕 ${r.name}</div>
@@ -1346,7 +1370,7 @@
     document.getElementById("dashExpiringList").innerHTML = expiringSoon.length ? expiringSoon.map(m => `
       <div class="att-row">
         <div>
-          <div style="font-weight:900; font-size:17px;">${m.name}</div>
+          <div style="font-weight:900; font-size:16px;">${m.name}</div>
           <div style="font-size:13px; font-weight:800; color:var(--orange);">Expires: ${formatDateIN(m.expiryDate)}</div>
         </div>
         <div style="display:flex; gap:8px;">
@@ -1360,7 +1384,7 @@
     document.getElementById("dashPendingList").innerHTML = pendingMembers.length ? pendingMembers.map(m => `
       <div class="att-row">
         <div>
-          <div style="font-weight:900; font-size:17px;">${m.name}</div>
+          <div style="font-weight:900; font-size:16px;">${m.name}</div>
           <div style="font-size:14px; font-weight:900; color:var(--red);">Baki: ₹${m.pendingAmount}</div>
         </div>
         <div style="display:flex; gap:8px;">
@@ -1427,6 +1451,8 @@
     const dateEl = document.getElementById("attDate");
     if (!dateEl.value) dateEl.value = todayStr();
     const date = dateEl.value;
+    document.getElementById("attDateIN").textContent = formatDateIN(date);
+
     const q = (document.getElementById("attSearch").value || "").toLowerCase();
     const presentIds = new Set(state.attendance.filter(a => a.date === date).map(a => String(a.memberId)));
     document.getElementById("attCountLabel").textContent = presentIds.size;
@@ -1438,7 +1464,7 @@
       return `
         <div class="att-row">
           <div>
-            <div style="font-weight:900; font-size:17px; display:flex; align-items:center; gap:8px;">
+            <div style="font-weight:900; font-size:16px; display:flex; align-items:center; gap:8px;">
               <span class="dot ${st.color}"></span> ${m.name}
             </div>
             <div style="font-size:13px; font-weight:700; color:var(--muted);">${m.phone} ${m.trainer ? "• " + m.trainer : ""}</div>
@@ -1457,7 +1483,7 @@
     document.getElementById("paymentsList").innerHTML = list.length ? list.map(p => `
       <div class="att-row">
         <div>
-          <div style="font-weight:900; font-size:17px;">${p.memberName} — <span style="color:var(--green);">₹${p.amount}</span></div>
+          <div style="font-weight:900; font-size:16px;">${p.memberName} — <span style="color:var(--green);">₹${p.amount}</span></div>
           <div style="font-size:13px; font-weight:700; color:var(--muted);">${formatDateIN(p.date)} • ${p.type} ${p.notes ? "• " + p.notes : ""}</div>
         </div>
         <button class="btn btn-green btn-sm" onclick="sendWhatsAppReceipt('${p.id}')">🧾 RECEIPT</button>
@@ -1473,7 +1499,7 @@
     renderPayments();
   }
 
-  // ====== INIT (CHECK ?join=1 OR ?attend=1) ======
+  // ====== INIT ======
   loadLocal();
   const params = new URLSearchParams(window.location.search);
 
@@ -1491,6 +1517,14 @@
     document.getElementById("attDate").value = todayStr();
     renderAll();
     syncFromCloud(false);
+
+    // Har 4 second me auto-sync
+    setInterval(() => {
+      if (document.visibilityState === "visible") {
+        syncFromCloud(false);
+      }
+    }, 4000);
+
     window.addEventListener("online", () => syncFromCloud(false));
     window.addEventListener("offline", () => updateSyncStatus(false, true));
   }
