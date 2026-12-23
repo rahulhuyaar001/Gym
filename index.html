@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg: #07080c;
-      --surface: rgba(15, 18, 26, 0.85);
-      --surface-2: rgba(24, 29, 41, 0.9);
+      --surface: rgba(15, 18, 26, 0.92);
+      --surface-2: rgba(24, 29, 41, 0.95);
       --surface-solid: #11151f;
       --border: rgba(255, 255, 255, 0.12);
       --text: #ffffff;
@@ -31,14 +31,23 @@
 
     body {
       background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* GPU-friendly fixed background (no repaint lag on scroll/update) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
       background-image:
         linear-gradient(135deg, rgba(7, 8, 12, 0.86) 0%, rgba(22, 6, 10, 0.80) 50%, rgba(7, 8, 12, 0.92) 100%),
         url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1920&q=80");
       background-size: cover;
       background-position: center top;
-      background-attachment: fixed;
-      color: var(--text);
-      min-height: 100vh;
+      transform: translateZ(0);
     }
 
     .app-shell { display: flex; min-height: 100vh; }
@@ -47,12 +56,12 @@
     aside.sidebar {
       width: var(--sidebar-w);
       position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
-      background: rgba(10, 12, 18, 0.95);
-      backdrop-filter: blur(18px);
+      background: rgba(10, 12, 18, 0.97);
       border-right: 1px solid var(--border);
       display: flex; flex-direction: column;
       padding: 20px 14px;
-      transition: transform 0.25s ease;
+      transition: transform 0.2s ease;
+      will-change: transform;
     }
 
     .brand {
@@ -80,7 +89,7 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 13px 14px; border-radius: 12px; cursor: pointer;
       font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;
-      transition: all 0.15s ease;
+      transition: background 0.12s ease, color 0.12s ease;
     }
     .nav-item .left { display: flex; align-items: center; gap: 12px; }
     .nav-item .ico { font-size: 19px; width: 24px; text-align: center; }
@@ -102,8 +111,7 @@
 
     header.topbar {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(10, 12, 18, 0.78);
-      backdrop-filter: blur(14px);
+      background: rgba(10, 12, 18, 0.94);
       border-bottom: 1px solid var(--border);
       padding: 14px 22px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -130,15 +138,14 @@
 
     main { max-width: 1060px; width: 100%; margin: 0 auto; padding: 20px 18px 90px; }
     .section { display: none; }
-    .section.active { display: block; animation: fadeIn 0.2s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .section.active { display: block; }
 
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
     @media (min-width: 760px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
     .stat-card {
-      background: var(--surface); backdrop-filter: blur(12px);
+      background: var(--surface);
       border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px; box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+      padding: 18px; box-shadow: 0 8px 20px rgba(0,0,0,0.35);
     }
     .stat-label { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px; }
     .stat-value { font-size: 28px; font-weight: 900; line-height: 1.1; }
@@ -147,10 +154,10 @@
     .stat-value.red { color: var(--red); }
 
     .card {
-      background: var(--surface); backdrop-filter: blur(12px);
+      background: var(--surface);
       border: 1px solid var(--border); border-radius: var(--radius);
       padding: 18px; margin-bottom: 16px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
     }
     .card-title {
       font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px;
@@ -159,7 +166,7 @@
 
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     input, select, textarea {
-      background: rgba(8, 10, 15, 0.9); border: 1px solid var(--border); color: var(--text);
+      background: rgba(8, 10, 15, 0.95); border: 1px solid var(--border); color: var(--text);
       padding: 12px 14px; border-radius: 12px; font-size: 15px; font-weight: 700; outline: none; width: 100%;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
@@ -179,6 +186,7 @@
       font-size: 14px; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       text-transform: uppercase; letter-spacing: 0.3px;
+      transition: transform 0.08s ease;
     }
     .btn:active { transform: scale(0.96); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -191,9 +199,10 @@
     .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 9px; }
 
     .member-card {
-      background: var(--surface); backdrop-filter: blur(12px);
+      background: var(--surface);
       border: 1px solid var(--border); border-radius: var(--radius);
       padding: 16px; margin-bottom: 12px;
+      contain: content;
     }
     .member-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .member-name { font-size: 19px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
@@ -214,10 +223,12 @@
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       padding: 14px 16px; background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 13px; margin-bottom: 10px;
+      contain: content;
     }
     .att-toggle {
       padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 900; cursor: pointer;
       border: 1px solid var(--border); background: #0b0d13; color: var(--muted); text-transform: uppercase;
+      transition: background 0.1s ease, color 0.1s ease;
     }
     .att-toggle.present { background: var(--green); color: #04210f; border-color: var(--green); }
 
@@ -353,7 +364,7 @@
         <h1 id="gymNameTitle">GYM MANAGER</h1>
         <div class="sync-badge">
           <span class="dot orange" id="syncDot"></span>
-          <span id="syncText">Auto-Sync (1s)</span>
+          <span id="syncText">Connecting...</span>
         </div>
       </div>
     </div>
@@ -394,6 +405,7 @@
         </div>
       </div>
       <div class="top-actions">
+        <button class="btn btn-ghost btn-sm" onclick="syncFromCloud(true)">🔄 Sync</button>
         <button class="btn btn-ghost btn-sm" onclick="openQrModal('join')">📱 QR</button>
         <button class="btn btn-primary btn-sm" onclick="openMemberModal()">+ Add</button>
       </div>
@@ -449,7 +461,7 @@
       <!-- 2. MEMBERS -->
       <section id="sec-members" class="section">
         <div class="toolbar">
-          <input type="text" id="searchInput" placeholder="Naam, phone ya trainer search karo..." oninput="renderMembers()" />
+          <input type="text" id="searchInput" placeholder="Naam, phone ya trainer search karo..." oninput="debouncedRenderMembers()" />
           <select id="trainerFilter" onchange="renderMembers()">
             <option value="">All Trainers</option>
           </select>
@@ -487,7 +499,7 @@
           </div>
           <div class="toolbar" style="margin-bottom:0;">
             <input type="date" id="attDate" onchange="renderAttendance()" />
-            <input type="text" id="attSearch" placeholder="Member dhundo..." oninput="renderAttendance()" />
+            <input type="text" id="attSearch" placeholder="Member dhundo..." oninput="debouncedRenderAttendance()" />
           </div>
           <div style="margin-top:12px; font-size:15px; font-weight:800; color:var(--muted);">
             Selected Date (<span id="attDateIN"></span>) Present:
@@ -500,7 +512,7 @@
       <!-- 5. PAYMENTS -->
       <section id="sec-payments" class="section">
         <div class="toolbar">
-          <input type="text" id="paySearch" placeholder="Member naam ya phone se payment dhundo..." oninput="renderPayments()" />
+          <input type="text" id="paySearch" placeholder="Member naam ya phone se payment dhundo..." oninput="debouncedRenderPayments()" />
         </div>
         <div id="paymentsList"></div>
       </section>
@@ -752,10 +764,27 @@
 
   let state = { members: [], payments: [], attendance: [], requests: [] };
   let config = { gymName: "GYM MANAGER", scriptUrl: DEFAULT_SCRIPT_URL };
+  let currentTab = "dashboard";
   let currentFilter = "all";
   let activeQrMode = "join";
+
+  // ====== REAL-TIME SYNC ENGINE (ZERO LAG & NO STALE OVERWRITE) ======
+  let lastStateHash = "";
+  let syncGeneration = 0;
+  let syncAbortCtrl = null;
+  let syncTimer = null;
   let isSyncing = false;
-  let isPosting = false;
+  let isProcessingQueue = false;
+  let postQueue = [];
+  let pauseSyncUntil = 0;
+
+  function debounce(fn, ms = 120) {
+    let t;
+    return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+  }
+  const debouncedRenderMembers = debounce(() => renderMembers(), 100);
+  const debouncedRenderAttendance = debounce(() => renderAttendance(), 100);
+  const debouncedRenderPayments = debounce(() => renderPayments(), 100);
 
   // ====== INDIAN DATE FORMAT (DD/MM/YYYY) ======
   function todayStr() {
@@ -799,21 +828,26 @@
     t.textContent = msg;
     t.style.display = "block";
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => { t.style.display = "none"; }, 2600);
+    t._timer = setTimeout(() => { t.style.display = "none"; }, 2200);
   }
 
-  function saveLocal() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  function saveLocal() {
+    lastStateHash = JSON.stringify(state);
+    localStorage.setItem(STORAGE_KEY, lastStateHash);
+  }
 
   function loadLocal() {
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (saved) {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw);
         state = {
           members: saved.members || [],
           payments: saved.payments || [],
           attendance: saved.attendance || [],
           requests: saved.requests || []
         };
+        lastStateHash = JSON.stringify(state);
       }
       const cfg = JSON.parse(localStorage.getItem(CONFIG_KEY));
       if (cfg) {
@@ -827,58 +861,144 @@
     document.getElementById("todayDateHeader").textContent = "Date: " + formatDateIN(todayStr());
   }
 
-  function updateSyncStatus(syncing = false, err = false) {
+  function updateSyncStatus(mode = "live") {
     const dot = document.getElementById("syncDot");
     const txt = document.getElementById("syncText");
     if (!dot || !txt) return;
-    if (syncing) { dot.className = "dot orange"; txt.textContent = "Syncing..."; }
-    else if (err || !navigator.onLine) { dot.className = "dot red"; txt.textContent = "Offline"; }
-    else { dot.className = "dot green"; txt.textContent = "Live Auto-Sync (1s)"; }
+    if (mode === "saving") {
+      dot.className = "dot orange";
+      txt.textContent = postQueue.length > 1 ? `Saving (${postQueue.length})...` : "Saving...";
+    } else if (mode === "syncing") {
+      dot.className = "dot orange";
+      txt.textContent = "Syncing...";
+    } else if (mode === "offline" || !navigator.onLine) {
+      dot.className = "dot red";
+      txt.textContent = "Offline";
+    } else {
+      dot.className = "dot green";
+      txt.textContent = "Live Auto-Sync";
+    }
   }
 
-  // ====== 1-SECOND AUTO-SYNC (WITH OVERLAP PROTECTION) ======
+  // Cancel any running GET sync immediately whenever user edits something locally
+  function cancelInFlightSync() {
+    syncGeneration++;
+    pauseSyncUntil = Date.now() + 2500;
+    if (syncAbortCtrl) {
+      try { syncAbortCtrl.abort(); } catch (e) {}
+      syncAbortCtrl = null;
+    }
+    isSyncing = false;
+  }
+
+  // Smart recursive polling (3s) — never overlaps, never fights local writes
+  function scheduleNextSync(delay = 3000) {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(async () => {
+      if (document.visibilityState === "visible") {
+        await syncFromCloud(false);
+      }
+      scheduleNextSync(3000);
+    }, delay);
+  }
+
   async function syncFromCloud(showMsg = false) {
-    if (isSyncing || isPosting) return;
+    if (isSyncing || isProcessingQueue || postQueue.length > 0) return;
+    if (!showMsg && Date.now() < pauseSyncUntil) return;
     if (!navigator.onLine) {
-      updateSyncStatus(false, true);
+      updateSyncStatus("offline");
       if (showMsg) showToast("Internet band hai");
       return;
     }
+
+    const myGen = syncGeneration;
     isSyncing = true;
-    if (showMsg) updateSyncStatus(true);
+    syncAbortCtrl = new AbortController();
+    if (showMsg) updateSyncStatus("syncing");
+
     try {
-      const res = await fetch(config.scriptUrl, { redirect: "follow" });
+      const res = await fetch(config.scriptUrl, {
+        redirect: "follow",
+        signal: syncAbortCtrl.signal
+      });
       const data = await res.json();
+
+      // Ignore stale response if user made a local change while GET was running
+      if (myGen !== syncGeneration || isProcessingQueue || postQueue.length > 0) return;
+
       if (data.status === "success") {
-        const newStr = JSON.stringify({
+        const incoming = {
           members: data.members || [],
           payments: data.payments || [],
           attendance: data.attendance || [],
           requests: data.requests || []
-        });
-        if (newStr !== JSON.stringify(state)) {
-          state = JSON.parse(newStr);
-          saveLocal();
-          renderAll();
+        };
+        const newHash = JSON.stringify(incoming);
+        if (newHash !== lastStateHash) {
+          state = incoming;
+          lastStateHash = newHash;
+          localStorage.setItem(STORAGE_KEY, newHash);
+          renderActiveTab();
         }
-        updateSyncStatus(false, false);
+        updateSyncStatus("live");
         if (showMsg) showToast("Google Sheet Sync Ho Gaya!");
       }
     } catch (e) {
-      updateSyncStatus(false, true);
+      if (e.name !== "AbortError") updateSyncStatus("offline");
     } finally {
       isSyncing = false;
+      syncAbortCtrl = null;
     }
   }
 
-  async function postToCloud(payload) {
+  // Non-blocking background write queue for instant UI updates
+  function queueCloudPost(payload) {
+    cancelInFlightSync();
     saveLocal();
+    postQueue.push(payload);
+    processPostQueue();
+  }
+
+  async function processPostQueue() {
+    if (isProcessingQueue) return;
+    if (postQueue.length === 0) {
+      pauseSyncUntil = Date.now() + 1500;
+      updateSyncStatus("live");
+      return;
+    }
     if (!navigator.onLine) {
-      updateSyncStatus(false, true);
+      updateSyncStatus("offline");
+      return;
+    }
+
+    isProcessingQueue = true;
+    while (postQueue.length > 0) {
+      updateSyncStatus("saving");
+      const payload = postQueue[0];
+      try {
+        await fetch(config.scriptUrl, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        postQueue.shift();
+      } catch (e) {
+        updateSyncStatus("offline");
+        isProcessingQueue = false;
+        return;
+      }
+    }
+    isProcessingQueue = false;
+    pauseSyncUntil = Date.now() + 1500;
+    updateSyncStatus("live");
+  }
+
+  // Direct POST used for public QR pages (?join=1 and ?attend=1)
+  async function postDirectToCloud(payload) {
+    if (!navigator.onLine) {
       return { status: "error", message: "Internet band hai. Net on karke try karo." };
     }
-    isPosting = true;
-    updateSyncStatus(true);
     try {
       const res = await fetch(config.scriptUrl, {
         method: "POST",
@@ -887,19 +1007,9 @@
         body: JSON.stringify(payload)
       });
       const text = await res.text();
-      let data;
-      try {
-        data = JSON.parse(text);
-      } catch (parseErr) {
-        throw new Error("Server se invalid response aaya. Apps Script deploy check karo.");
-      }
-      updateSyncStatus(false, false);
-      return data;
+      return JSON.parse(text);
     } catch (e) {
-      updateSyncStatus(false, true);
       return { status: "error", message: e.message || "Network error aaya." };
-    } finally {
-      isPosting = false;
     }
   }
 
@@ -910,18 +1020,19 @@
   }
 
   function switchTab(tab, title, btn) {
+    currentTab = tab;
     document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
     document.getElementById("sec-" + tab).classList.add("active");
     document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
     if (btn) btn.classList.add("active");
     document.getElementById("pageTitle").textContent = title;
     toggleSidebar(false);
-    renderAll();
+    renderActiveTab();
   }
 
   function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
-  // ====== FIXED PUBLIC QR SELF-ATTENDANCE (?attend=1) ======
+  // ====== PUBLIC QR SELF-ATTENDANCE (?attend=1) ======
   async function submitPublicAttendance(e) {
     e.preventDefault();
     const rawPhone = document.getElementById("attPhoneInput").value.trim();
@@ -935,7 +1046,7 @@
     btn.disabled = true;
     btn.textContent = "MARKING...";
 
-    const res = await postToCloud({
+    const res = await postDirectToCloud({
       action: "markAttendanceByPhone",
       phone: digits,
       date: todayStr()
@@ -953,7 +1064,6 @@
     formCard.style.display = "none";
     resCard.style.display = "block";
 
-    // Handle server / deployment / network error cleanly
     if (!res || res.status === "error") {
       icon.textContent = "⚠️";
       heading.textContent = "SUBMIT NAHI HUA";
@@ -1017,7 +1127,7 @@
       notes: document.getElementById("pubNotes").value.trim(),
       createdAt: new Date().toISOString()
     };
-    const res = await postToCloud({ action: "submitRequest", request: reqObj });
+    const res = await postDirectToCloud({ action: "submitRequest", request: reqObj });
     btn.disabled = false; btn.textContent = "SUBMIT JOINING REQUEST";
     if (res && res.status === "success") {
       document.getElementById("pubFormCard").style.display = "none";
@@ -1089,7 +1199,7 @@
     const join = document.getElementById("apJoinDate").value;
     if (join) document.getElementById("apExpiryDate").value = addMonths(join, document.getElementById("apPlan").value);
   }
-  async function confirmApprove(e) {
+  function confirmApprove(e) {
     e.preventDefault();
     const reqId = document.getElementById("apReqId").value;
     const r = state.requests.find(x => String(x.id) === String(reqId));
@@ -1116,14 +1226,17 @@
     }
     state.members.unshift(memberObj);
     state.requests = state.requests.filter(x => String(x.id) !== String(reqId));
-    closeModal("approveModal"); renderAll(); showToast("Member Approve Ho Gaya! 🎉");
-    await postToCloud({ action: "approveRequest", requestId: reqId, member: memberObj, payment: paymentObj });
+    closeModal("approveModal");
+    renderActiveTab();
+    showToast("Member Approve Ho Gaya! 🎉");
+    queueCloudPost({ action: "approveRequest", requestId: reqId, member: memberObj, payment: paymentObj });
   }
-  async function rejectRequest(reqId) {
+  function rejectRequest(reqId) {
     if (!confirm("Is joining request ko reject / delete karein?")) return;
     state.requests = state.requests.filter(x => String(x.id) !== String(reqId));
-    renderAll(); showToast("Request Remove Ho Gayi");
-    await postToCloud({ action: "rejectRequest", requestId: reqId });
+    renderActiveTab();
+    showToast("Request Remove Ho Gayi");
+    queueCloudPost({ action: "rejectRequest", requestId: reqId });
   }
 
   // ====== SETTINGS & MEMBER CRUD ======
@@ -1174,7 +1287,7 @@
     const p = Math.max(0, Number(document.getElementById("mTotalFees").value || 0) - Number(document.getElementById("mPaidAmount").value || 0));
     document.getElementById("mPendingPreview").textContent = `Pending Fees: ₹${p}`;
   }
-  async function saveMember(e) {
+  function saveMember(e) {
     e.preventDefault();
     const id = document.getElementById("mId").value;
     const totalFees = Number(document.getElementById("mTotalFees").value || 0);
@@ -1194,8 +1307,9 @@
     if (id) {
       const idx = state.members.findIndex(x => String(x.id) === String(id));
       if (idx !== -1) state.members[idx] = memberObj;
-      renderAll(); showToast("Member Update Ho Gaya");
-      await postToCloud({ action: "updateMember", member: memberObj });
+      renderActiveTab();
+      showToast("Member Update Ho Gaya");
+      queueCloudPost({ action: "updateMember", member: memberObj });
     } else {
       state.members.unshift(memberObj);
       let paymentObj = null;
@@ -1208,15 +1322,17 @@
         };
         state.payments.unshift(paymentObj);
       }
-      renderAll(); showToast("Member Add Ho Gaya!");
-      await postToCloud({ action: "addMember", member: memberObj, payment: paymentObj });
+      renderActiveTab();
+      showToast("Member Add Ho Gaya!");
+      queueCloudPost({ action: "addMember", member: memberObj, payment: paymentObj });
     }
   }
-  async function deleteMember(id) {
+  function deleteMember(id) {
     if (!confirm("Pakka is member ko delete karna hai?")) return;
     state.members = state.members.filter(x => String(x.id) !== String(id));
-    renderAll(); showToast("Member Delete Ho Gaya");
-    await postToCloud({ action: "deleteMember", id });
+    renderActiveTab();
+    showToast("Member Delete Ho Gaya");
+    queueCloudPost({ action: "deleteMember", id });
   }
 
   // ====== RENEW & PENDING ======
@@ -1236,7 +1352,7 @@
     const base = (m && daysLeft(m.expiryDate) >= 0) ? m.expiryDate : todayStr();
     document.getElementById("rExpiryDate").value = addMonths(base, document.getElementById("rPlan").value);
   }
-  async function confirmRenew(e) {
+  function confirmRenew(e) {
     e.preventDefault();
     const m = state.members.find(x => String(x.id) === String(document.getElementById("rMemberId").value));
     if (!m) return;
@@ -1252,8 +1368,10 @@
       notes: newPending > 0 ? `Pending: ₹${newPending}` : "Full Paid"
     };
     if (paidNow > 0) state.payments.unshift(paymentObj);
-    closeModal("renewModal"); renderAll(); showToast("Membership Renew Ho Gayi!");
-    await postToCloud({ action: "renewMember", member: m, payment: paymentObj });
+    closeModal("renewModal");
+    renderActiveTab();
+    showToast("Membership Renew Ho Gayi!");
+    queueCloudPost({ action: "renewMember", member: m, payment: paymentObj });
   }
   function openPendingModal(id) {
     const m = state.members.find(x => String(x.id) === String(id));
@@ -1264,7 +1382,7 @@
     document.getElementById("pAmount").max = m.pendingAmount;
     document.getElementById("pendingModal").classList.add("open");
   }
-  async function confirmPayPending(e) {
+  function confirmPayPending(e) {
     e.preventDefault();
     const m = state.members.find(x => String(x.id) === String(document.getElementById("pMemberId").value));
     const amt = Number(document.getElementById("pAmount").value || 0);
@@ -1277,22 +1395,38 @@
       notes: m.pendingAmount > 0 ? `Baki: ₹${m.pendingAmount}` : "Clear"
     };
     state.payments.unshift(paymentObj);
-    closeModal("pendingModal"); renderAll(); showToast(`₹${amt} Jama Ho Gaye!`);
-    await postToCloud({ action: "payPending", member: m, payment: paymentObj });
+    closeModal("pendingModal");
+    renderActiveTab();
+    showToast(`₹${amt} Jama Ho Gaye!`);
+    queueCloudPost({ action: "payPending", member: m, payment: paymentObj });
   }
 
-  // ====== ATTENDANCE & WHATSAPP ======
-  async function toggleAttendance(memberId) {
+  // ====== INSTANT ATTENDANCE TOGGLE & WHATSAPP ======
+  function toggleAttendance(memberId, btnEl) {
     const date = document.getElementById("attDate").value || todayStr();
     const m = state.members.find(x => String(x.id) === String(memberId));
     if (!m) return;
     const idx = state.attendance.findIndex(a => a.date === date && String(a.memberId) === String(memberId));
     let present = false;
-    if (idx === -1) { state.attendance.push({ id: "ATT_" + Date.now(), date, memberId: m.id, memberName: m.name }); present = true; }
-    else { state.attendance.splice(idx, 1); }
-    renderAll();
-    await postToCloud({ action: "toggleAttendance", date, memberId: m.id, memberName: m.name, present });
+    if (idx === -1) {
+      state.attendance.push({ id: "ATT_" + Date.now(), date, memberId: m.id, memberName: m.name });
+      present = true;
+    } else {
+      state.attendance.splice(idx, 1);
+    }
+
+    // Instant in-place button + counter update (zero DOM rebuild lag)
+    if (btnEl) {
+      btnEl.classList.toggle("present", present);
+      btnEl.textContent = present ? "✓ PRESENT" : "MARK PRESENT";
+      const presentCount = state.attendance.filter(a => a.date === date).length;
+      document.getElementById("attCountLabel").textContent = presentCount;
+    } else {
+      renderAttendance();
+    }
+    queueCloudPost({ action: "toggleAttendance", date, memberId: m.id, memberName: m.name, present });
   }
+
   function sendWhatsAppReminder(id) {
     const m = state.members.find(x => String(x.id) === String(id));
     if (!m) return;
@@ -1331,7 +1465,7 @@
     document.getElementById("historyModal").classList.add("open");
   }
 
-  // ====== RENDERING ======
+  // ====== FAST ACTIVE-TAB RENDERING ======
   function setFilter(f, btn) {
     currentFilter = f;
     document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.remove("active"));
@@ -1339,15 +1473,16 @@
     renderMembers();
   }
 
-  function renderRequests() {
+  function updateRequestBadge() {
     const count = state.requests.length;
     const pill = document.getElementById("reqNavPill");
     pill.textContent = count;
     pill.style.display = count > 0 ? "inline-block" : "none";
+  }
 
-    document.getElementById("dashReqCard").style.display = count > 0 ? "block" : "none";
-    document.getElementById("dashReqCount").textContent = count;
-
+  function renderRequests() {
+    const count = state.requests.length;
+    updateRequestBadge();
     const html = count ? state.requests.map(r => `
       <div class="member-card" style="border-color:rgba(239,35,60,0.5);">
         <div class="member-top">
@@ -1368,10 +1503,33 @@
     `).join("") : `<div class="empty">Abhi koi nayi QR joining request nahi hai.</div>`;
 
     document.getElementById("requestsList").innerHTML = html;
-    document.getElementById("dashReqList").innerHTML = html;
   }
 
   function renderDashboard() {
+    updateRequestBadge();
+    const reqCount = state.requests.length;
+    document.getElementById("dashReqCard").style.display = reqCount > 0 ? "block" : "none";
+    document.getElementById("dashReqCount").textContent = reqCount;
+    if (reqCount > 0) {
+      document.getElementById("dashReqList").innerHTML = state.requests.map(r => `
+        <div class="member-card" style="border-color:rgba(239,35,60,0.5);">
+          <div class="member-top">
+            <div>
+              <div class="member-name">🆕 ${r.name}</div>
+              <div class="member-meta">
+                📞 ${r.phone} • 🗓 ${r.planMonths} Month Plan (From ${formatDateIN(r.joinDate)})
+              </div>
+            </div>
+            <span class="badge orange">PENDING</span>
+          </div>
+          <div class="member-actions">
+            <button class="btn btn-green btn-sm" onclick="openApproveModal('${r.id}')">✓ APPROVE</button>
+            <button class="btn btn-danger btn-sm" onclick="rejectRequest('${r.id}')">✕ REJECT</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
     let active = 0, expired = 0, pendingTotal = 0;
     const expiringSoon = [], pendingMembers = [];
     state.members.forEach(m => {
@@ -1427,6 +1585,13 @@
     sel.innerHTML = `<option value="">All Trainers</option>` + trainers.map(t => `<option value="${t}">${t}</option>`).join("");
     sel.value = cur;
 
+    // Pre-index last payment per member for O(1) lookup
+    const lastPayMap = new Map();
+    for (let i = 0; i < state.payments.length; i++) {
+      const mid = String(state.payments[i].memberId);
+      if (!lastPayMap.has(mid)) lastPayMap.set(mid, state.payments[i]);
+    }
+
     const q = (document.getElementById("searchInput").value || "").toLowerCase();
     const tr = sel.value;
     const list = state.members.filter(m => {
@@ -1442,7 +1607,7 @@
 
     document.getElementById("membersList").innerHTML = list.length ? list.map(m => {
       const st = getStatus(m.expiryDate);
-      const lastPay = state.payments.find(p => String(p.memberId) === String(m.id));
+      const lastPay = lastPayMap.get(String(m.id));
       return `
         <div class="member-card">
           <div class="member-top">
@@ -1494,7 +1659,7 @@
             </div>
             <div style="font-size:13px; font-weight:700; color:var(--muted);">${m.phone} ${m.trainer ? "• " + m.trainer : ""}</div>
           </div>
-          <button class="att-toggle ${isPresent ? "present" : ""}" onclick="toggleAttendance('${m.id}')">
+          <button class="att-toggle ${isPresent ? "present" : ""}" onclick="toggleAttendance('${m.id}', this)">
             ${isPresent ? "✓ PRESENT" : "MARK PRESENT"}
           </button>
         </div>
@@ -1516,12 +1681,13 @@
     `).join("") : `<div class="empty">Abhi koi payment entry nahi hai.</div>`;
   }
 
-  function renderAll() {
-    renderRequests();
-    renderDashboard();
-    renderMembers();
-    renderAttendance();
-    renderPayments();
+  function renderActiveTab() {
+    updateRequestBadge();
+    if (currentTab === "dashboard") renderDashboard();
+    else if (currentTab === "members") renderMembers();
+    else if (currentTab === "requests") renderRequests();
+    else if (currentTab === "attendance") renderAttendance();
+    else if (currentTab === "payments") renderPayments();
   }
 
   // ====== INIT ======
@@ -1540,18 +1706,17 @@
     if (savedPhone) document.getElementById("attPhoneInput").value = savedPhone;
   } else {
     document.getElementById("attDate").value = todayStr();
-    renderAll();
-    syncFromCloud(false);
+    renderActiveTab();
+    syncFromCloud(false).finally(() => scheduleNextSync(3000));
 
-    // Har 1 second me auto-sync
-    setInterval(() => {
-      if (document.visibilityState === "visible") {
-        syncFromCloud(false);
-      }
-    }, 1000);
-
-    window.addEventListener("online", () => syncFromCloud(false));
-    window.addEventListener("offline", () => updateSyncStatus(false, true));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") syncFromCloud(false);
+    });
+    window.addEventListener("online", () => {
+      processPostQueue();
+      syncFromCloud(false);
+    });
+    window.addEventListener("offline", () => updateSyncStatus("offline"));
   }
 </script>
 </body>
