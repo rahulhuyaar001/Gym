@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GYM MANAGER PRO</title>
+  <title>BALAJI GYM — MANAGER PRO</title>
   <style>
     :root {
       --bg: #07080c;
@@ -36,7 +36,7 @@
       overflow-x: hidden;
     }
 
-    /* GPU-friendly fixed background (no repaint lag on scroll/update) */
+    /* GPU-friendly fixed background */
     body::before {
       content: "";
       position: fixed;
@@ -169,7 +169,9 @@
       background: rgba(8, 10, 15, 0.95); border: 1px solid var(--border); color: var(--text);
       padding: 12px 14px; border-radius: 12px; font-size: 15px; font-weight: 700; outline: none; width: 100%;
     }
+    textarea { resize: vertical; line-height: 1.5; font-weight: 600; }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    input[readonly] { opacity: 0.85; color: var(--orange); cursor: default; }
     .toolbar input { flex: 1 1 220px; }
     .toolbar select { flex: 0 1 180px; }
 
@@ -205,7 +207,12 @@
       contain: content;
     }
     .member-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .member-name { font-size: 19px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+    .member-name { font-size: 19px; font-weight: 900; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .id-tag {
+      font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 7px;
+      background: rgba(59, 130, 246, 0.18); color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.4); letter-spacing: 0.5px;
+    }
     .member-meta { font-size: 14px; font-weight: 600; color: var(--muted); margin-top: 6px; line-height: 1.6; }
     .badge {
       font-size: 12px; font-weight: 900; padding: 4px 11px; border-radius: 999px;
@@ -257,6 +264,8 @@
     .qr-box { background: #ffffff; padding: 14px; border-radius: 16px; display: inline-block; margin: 12px auto; }
     .qr-box img { display: block; width: 230px; height: 230px; }
 
+    .wa-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+
     .toast {
       position: fixed; top: 20px; right: 20px; z-index: 95;
       background: #111827; color: #fff; padding: 12px 18px; border-radius: 12px;
@@ -271,8 +280,8 @@
 <!-- ==================== 1. PUBLIC SELF-JOIN (?join=1) ==================== -->
 <div id="publicJoinView" class="public-view">
   <div class="join-hero">
-    <div class="brand-icon" style="margin:0 auto; width:64px; height:64px; font-size:26px;">GM</div>
-    <h2 id="pubGymTitle">GYM JOINING FORM</h2>
+    <div class="brand-icon" style="margin:0 auto; width:64px; height:64px; font-size:26px;">BG</div>
+    <h2 id="pubGymTitle">BALAJI GYM — JOINING</h2>
     <p>Apni details bharo — Admin approve karte hi membership active ho jayegi.</p>
   </div>
 
@@ -319,7 +328,7 @@
     <div style="font-size:52px; margin-bottom:10px;">✅</div>
     <h3 style="font-size:24px; font-weight:900; color:var(--green);">REQUEST SENT!</h3>
     <p style="font-size:15px; color:var(--muted); margin-top:10px; line-height:1.5;">
-      Aapki joining details Gym Admin ke paas pahunch gayi hain. Desk pe fees jama kar dein, Admin turant approve kar denge.
+      Aapki joining details BALAJI GYM Admin ke paas pahunch gayi hain. Desk pe fees jama kar dein, Admin turant approve kar denge.
     </p>
     <button class="btn btn-ghost" style="margin-top:20px;" onclick="resetPublicForm()">Naya Form Bharo</button>
   </div>
@@ -329,7 +338,7 @@
 <div id="publicAttendView" class="public-view">
   <div class="join-hero">
     <div class="brand-icon" style="margin:0 auto; width:64px; height:64px; font-size:26px;">✅</div>
-    <h2 id="pubAttendTitle">DAILY ATTENDANCE</h2>
+    <h2 id="pubAttendTitle">BALAJI GYM — ATTENDANCE</h2>
     <p id="pubAttendDateLabel" style="color:var(--orange); font-weight:800;"></p>
   </div>
 
@@ -359,9 +368,9 @@
 
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="brand-icon">GM</div>
+      <div class="brand-icon">BG</div>
       <div>
-        <h1 id="gymNameTitle">GYM MANAGER</h1>
+        <h1 id="gymNameTitle">BALAJI GYM</h1>
         <div class="sync-badge">
           <span class="dot orange" id="syncDot"></span>
           <span id="syncText">Connecting...</span>
@@ -461,7 +470,7 @@
       <!-- 2. MEMBERS -->
       <section id="sec-members" class="section">
         <div class="toolbar">
-          <input type="text" id="searchInput" placeholder="Naam, phone ya trainer search karo..." oninput="debouncedRenderMembers()" />
+          <input type="text" id="searchInput" placeholder="Member ID (BG-101), naam, phone ya trainer search karo..." oninput="debouncedRenderMembers()" />
           <select id="trainerFilter" onchange="renderMembers()">
             <option value="">All Trainers</option>
           </select>
@@ -499,7 +508,7 @@
           </div>
           <div class="toolbar" style="margin-bottom:0;">
             <input type="date" id="attDate" onchange="renderAttendance()" />
-            <input type="text" id="attSearch" placeholder="Member dhundo..." oninput="debouncedRenderAttendance()" />
+            <input type="text" id="attSearch" placeholder="Member ID (BG-101), naam ya phone dhundo..." oninput="debouncedRenderAttendance()" />
           </div>
           <div style="margin-top:12px; font-size:15px; font-weight:800; color:var(--muted);">
             Selected Date (<span id="attDateIN"></span>) Present:
@@ -512,7 +521,7 @@
       <!-- 5. PAYMENTS -->
       <section id="sec-payments" class="section">
         <div class="toolbar">
-          <input type="text" id="paySearch" placeholder="Member naam ya phone se payment dhundo..." oninput="debouncedRenderPayments()" />
+          <input type="text" id="paySearch" placeholder="Member ID (BG-101), naam ya phone se payment dhundo..." oninput="debouncedRenderPayments()" />
         </div>
         <div id="paymentsList"></div>
       </section>
@@ -520,11 +529,41 @@
   </div>
 </div>
 
+<!-- WHATSAPP MESSAGE & MEMBER ID MODAL -->
+<div class="modal-backdrop" id="waModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📲 WHATSAPP MESSAGE</h3>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('waModal')">✕</button>
+    </div>
+    <form class="form-grid" onsubmit="sendCustomWhatsApp(event)">
+      <input type="hidden" id="waMemberId" />
+      <div id="waMemberInfo" style="font-size:15px; font-weight:800; color:var(--green);"></div>
+      <div>
+        <label>Quick Message Template Chuno</label>
+        <div class="wa-presets">
+          <button type="button" class="btn btn-blue btn-sm" onclick="applyWaPreset('id')">🆔 Member ID Card</button>
+          <button type="button" class="btn btn-orange btn-sm" onclick="applyWaPreset('reminder')">⏰ Expiry Reminder</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="applyWaPreset('pending')">💰 Pending Fees</button>
+        </div>
+      </div>
+      <div>
+        <label>Message (Aap Edit / Type Kar Sakte Hain)</label>
+        <textarea id="waMsgText" rows="8" required></textarea>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('waModal')">Cancel</button>
+        <button type="submit" class="btn btn-green">📤 SEND ON WHATSAPP</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- QR CODE MODAL -->
 <div class="modal-backdrop" id="qrModal">
   <div class="modal" style="text-align:center;">
     <div class="modal-head">
-      <h3>GYM QR CODES</h3>
+      <h3>BALAJI GYM QR CODES</h3>
       <button class="btn btn-ghost btn-sm" onclick="closeModal('qrModal')">✕</button>
     </div>
     <div class="qr-tabs">
@@ -555,6 +594,10 @@
     <form class="form-grid" onsubmit="confirmApprove(event)">
       <input type="hidden" id="apReqId" />
       <div id="apInfo" style="font-size:15px; font-weight:800; color:var(--green);"></div>
+      <div>
+        <label>Auto Member ID</label>
+        <input type="text" id="apMemberIdPreview" readonly />
+      </div>
       <div class="form-row">
         <div>
           <label>Plan (Months)</label>
@@ -601,9 +644,15 @@
     </div>
     <form id="memberForm" class="form-grid" onsubmit="saveMember(event)">
       <input type="hidden" id="mId" />
-      <div>
-        <label>Member Naam *</label>
-        <input type="text" id="mName" required placeholder="e.g. Rahul Sharma" />
+      <div class="form-row">
+        <div>
+          <label>Member ID (Auto)</label>
+          <input type="text" id="mIdDisplay" readonly />
+        </div>
+        <div>
+          <label>Member Naam *</label>
+          <input type="text" id="mName" required placeholder="e.g. Rahul Sharma" />
+        </div>
       </div>
       <div class="form-row">
         <div>
@@ -739,7 +788,7 @@
     <form class="form-grid" onsubmit="saveSettings(event)">
       <div>
         <label>Gym Ka Naam</label>
-        <input type="text" id="setGymName" placeholder="e.g. IRON FITNESS GYM" />
+        <input type="text" id="setGymName" placeholder="e.g. BALAJI GYM" />
       </div>
       <div>
         <label>Google Apps Script URL</label>
@@ -757,18 +806,19 @@
 
 <script>
   const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx03QTUoGcUNDnwi5x9997lyukMXrwDA0IrQXwF52YlA9syB3GIuShgE3eOpB1PK04j/exec";
+  const DEFAULT_GYM_NAME = "BALAJI GYM";
 
   const STORAGE_KEY = "gym_manager_pro_v5";
   const CONFIG_KEY = "gym_manager_pro_cfg_v5";
   const SAVED_MEMBER_PHONE_KEY = "gym_member_self_phone";
 
   let state = { members: [], payments: [], attendance: [], requests: [] };
-  let config = { gymName: "GYM MANAGER", scriptUrl: DEFAULT_SCRIPT_URL };
+  let config = { gymName: DEFAULT_GYM_NAME, scriptUrl: DEFAULT_SCRIPT_URL };
   let currentTab = "dashboard";
   let currentFilter = "all";
   let activeQrMode = "join";
 
-  // ====== REAL-TIME SYNC ENGINE (ZERO LAG & NO STALE OVERWRITE) ======
+  // ====== REAL-TIME SYNC ENGINE ======
   let lastStateHash = "";
   let syncGeneration = 0;
   let syncAbortCtrl = null;
@@ -785,6 +835,19 @@
   const debouncedRenderMembers = debounce(() => renderMembers(), 100);
   const debouncedRenderAttendance = debounce(() => renderAttendance(), 100);
   const debouncedRenderPayments = debounce(() => renderPayments(), 100);
+
+  // ====== AUTO SHORT MEMBER ID (BG-101, BG-102...) ======
+  function generateMemberId() {
+    let maxNum = 100;
+    state.members.forEach(m => {
+      const match = String(m.id || "").match(/^BG-(\d+)$/i);
+      if (match) {
+        const n = parseInt(match[1], 10);
+        if (n > maxNum) maxNum = n;
+      }
+    });
+    return "BG-" + (maxNum + 1);
+  }
 
   // ====== INDIAN DATE FORMAT (DD/MM/YYYY) ======
   function todayStr() {
@@ -851,10 +914,12 @@
       }
       const cfg = JSON.parse(localStorage.getItem(CONFIG_KEY));
       if (cfg) {
-        config.gymName = cfg.gymName || "GYM MANAGER";
+        const savedName = (cfg.gymName || "").trim();
+        config.gymName = (!savedName || savedName.toUpperCase() === "GYM MANAGER") ? DEFAULT_GYM_NAME : savedName;
         config.scriptUrl = cfg.scriptUrl || DEFAULT_SCRIPT_URL;
       }
     } catch (e) {}
+    document.title = config.gymName + " — MANAGER PRO";
     document.getElementById("gymNameTitle").textContent = config.gymName;
     document.getElementById("pubGymTitle").textContent = config.gymName + " — JOINING";
     document.getElementById("pubAttendTitle").textContent = config.gymName + " — ATTENDANCE";
@@ -880,7 +945,6 @@
     }
   }
 
-  // Cancel any running GET sync immediately whenever user edits something locally
   function cancelInFlightSync() {
     syncGeneration++;
     pauseSyncUntil = Date.now() + 2500;
@@ -891,7 +955,6 @@
     isSyncing = false;
   }
 
-  // Smart recursive polling (3s) — never overlaps, never fights local writes
   function scheduleNextSync(delay = 3000) {
     clearTimeout(syncTimer);
     syncTimer = setTimeout(async () => {
@@ -923,7 +986,6 @@
       });
       const data = await res.json();
 
-      // Ignore stale response if user made a local change while GET was running
       if (myGen !== syncGeneration || isProcessingQueue || postQueue.length > 0) return;
 
       if (data.status === "success") {
@@ -951,7 +1013,6 @@
     }
   }
 
-  // Non-blocking background write queue for instant UI updates
   function queueCloudPost(payload) {
     cancelInFlightSync();
     saveLocal();
@@ -994,7 +1055,6 @@
     updateSyncStatus("live");
   }
 
-  // Direct POST used for public QR pages (?join=1 and ?attend=1)
   async function postDirectToCloud(payload) {
     if (!navigator.onLine) {
       return { status: "error", message: "Internet band hai. Net on karke try karo." };
@@ -1099,6 +1159,7 @@
 
     details.innerHTML = `
       <div style="font-size:20px; color:#fff; margin-bottom:6px;">${m.name || ""}</div>
+      ${m.id ? `<div style="margin-bottom:8px;"><span class="id-tag">ID: ${m.id}</span></div>` : ""}
       <div>Status: <span class="badge ${st.color}">${st.label}</span></div>
       <div style="margin-top:8px; color:var(--muted);">Valid Till: <strong style="color:#fff;">${formatDateIN(m.expiryDate)}</strong></div>
       ${Number(m.pendingAmount) > 0 ? `<div style="margin-top:8px; color:var(--red);">⚠ Pending Fees: ₹${m.pendingAmount}</div>` : ""}
@@ -1188,6 +1249,7 @@
     if (!r) return;
     document.getElementById("apReqId").value = r.id;
     document.getElementById("apInfo").textContent = `${r.name} • 📞 ${r.phone} ${r.trainer ? "• " + r.trainer : ""}`;
+    document.getElementById("apMemberIdPreview").value = generateMemberId();
     document.getElementById("apPlan").value = r.planMonths || 3;
     document.getElementById("apJoinDate").value = r.joinDate || todayStr();
     document.getElementById("apTotalFees").value = "";
@@ -1207,8 +1269,9 @@
     const totalFees = Number(document.getElementById("apTotalFees").value || 0);
     const paidAmount = Number(document.getElementById("apPaidAmount").value || 0);
     const pendingAmount = Math.max(0, totalFees - paidAmount);
+    const newId = document.getElementById("apMemberIdPreview").value || generateMemberId();
     const memberObj = {
-      id: "MEM_" + Date.now(), name: r.name, phone: r.phone, trainer: r.trainer || "",
+      id: newId, name: r.name, phone: r.phone, trainer: r.trainer || "",
       planMonths: Number(document.getElementById("apPlan").value),
       joinDate: document.getElementById("apJoinDate").value,
       expiryDate: document.getElementById("apExpiryDate").value,
@@ -1228,8 +1291,9 @@
     state.requests = state.requests.filter(x => String(x.id) !== String(reqId));
     closeModal("approveModal");
     renderActiveTab();
-    showToast("Member Approve Ho Gaya! 🎉");
+    showToast(`Member Approve Ho Gaya! ID: ${memberObj.id}`);
     queueCloudPost({ action: "approveRequest", requestId: reqId, member: memberObj, payment: paymentObj });
+    openWaModal(memberObj.id, "id");
   }
   function rejectRequest(reqId) {
     if (!confirm("Is joining request ko reject / delete karein?")) return;
@@ -1247,9 +1311,10 @@
   }
   function saveSettings(e) {
     e.preventDefault();
-    config.gymName = document.getElementById("setGymName").value.trim() || "GYM MANAGER";
+    config.gymName = document.getElementById("setGymName").value.trim() || DEFAULT_GYM_NAME;
     config.scriptUrl = document.getElementById("setScriptUrl").value.trim() || DEFAULT_SCRIPT_URL;
     localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+    document.title = config.gymName + " — MANAGER PRO";
     document.getElementById("gymNameTitle").textContent = config.gymName;
     closeModal("settingsModal");
     syncFromCloud(true);
@@ -1263,6 +1328,7 @@
       if (!m) return;
       document.getElementById("memberModalTitle").textContent = "MEMBER EDIT KARO";
       document.getElementById("mId").value = m.id;
+      document.getElementById("mIdDisplay").value = m.id;
       document.getElementById("mName").value = m.name;
       document.getElementById("mPhone").value = m.phone;
       document.getElementById("mTrainer").value = m.trainer || "";
@@ -1273,6 +1339,7 @@
       document.getElementById("mPaidAmount").value = m.paidAmount;
     } else {
       document.getElementById("memberModalTitle").textContent = "NAYA MEMBER ADD KARO";
+      document.getElementById("mIdDisplay").value = generateMemberId();
       document.getElementById("mJoinDate").value = todayStr();
       autoCalcExpiry();
     }
@@ -1290,11 +1357,12 @@
   function saveMember(e) {
     e.preventDefault();
     const id = document.getElementById("mId").value;
+    const assignedId = id || document.getElementById("mIdDisplay").value || generateMemberId();
     const totalFees = Number(document.getElementById("mTotalFees").value || 0);
     const paidAmount = Number(document.getElementById("mPaidAmount").value || 0);
     const pendingAmount = Math.max(0, totalFees - paidAmount);
     const memberObj = {
-      id: id || "MEM_" + Date.now(),
+      id: assignedId,
       name: document.getElementById("mName").value.trim(),
       phone: document.getElementById("mPhone").value.trim(),
       trainer: document.getElementById("mTrainer").value.trim(),
@@ -1323,8 +1391,9 @@
         state.payments.unshift(paymentObj);
       }
       renderActiveTab();
-      showToast("Member Add Ho Gaya!");
+      showToast(`Member Add Ho Gaya! ID: ${memberObj.id}`);
       queueCloudPost({ action: "addMember", member: memberObj, payment: paymentObj });
+      openWaModal(memberObj.id, "id");
     }
   }
   function deleteMember(id) {
@@ -1340,7 +1409,7 @@
     const m = state.members.find(x => String(x.id) === String(id));
     if (!m) return;
     document.getElementById("rMemberId").value = m.id;
-    document.getElementById("rMemberInfo").textContent = `${m.name} (Expiry: ${formatDateIN(m.expiryDate)})`;
+    document.getElementById("rMemberInfo").textContent = `${m.name} [${m.id}] (Expiry: ${formatDateIN(m.expiryDate)})`;
     document.getElementById("rPlan").value = m.planMonths || 3;
     document.getElementById("rTotalFees").value = m.totalFees || "";
     document.getElementById("rPaidNow").value = m.totalFees || "";
@@ -1377,7 +1446,7 @@
     const m = state.members.find(x => String(x.id) === String(id));
     if (!m) return;
     document.getElementById("pMemberId").value = m.id;
-    document.getElementById("pMemberInfo").textContent = `${m.name} — Total Baki: ₹${m.pendingAmount}`;
+    document.getElementById("pMemberInfo").textContent = `${m.name} [${m.id}] — Total Baki: ₹${m.pendingAmount}`;
     document.getElementById("pAmount").value = m.pendingAmount;
     document.getElementById("pAmount").max = m.pendingAmount;
     document.getElementById("pendingModal").classList.add("open");
@@ -1401,7 +1470,7 @@
     queueCloudPost({ action: "payPending", member: m, payment: paymentObj });
   }
 
-  // ====== INSTANT ATTENDANCE TOGGLE & WHATSAPP ======
+  // ====== INSTANT ATTENDANCE TOGGLE ======
   function toggleAttendance(memberId, btnEl) {
     const date = document.getElementById("attDate").value || todayStr();
     const m = state.members.find(x => String(x.id) === String(memberId));
@@ -1415,7 +1484,6 @@
       state.attendance.splice(idx, 1);
     }
 
-    // Instant in-place button + counter update (zero DOM rebuild lag)
     if (btnEl) {
       btnEl.classList.toggle("present", present);
       btnEl.textContent = present ? "✓ PRESENT" : "MARK PRESENT";
@@ -1427,32 +1495,90 @@
     queueCloudPost({ action: "toggleAttendance", date, memberId: m.id, memberName: m.name, present });
   }
 
-  function sendWhatsAppReminder(id) {
+  // ====== WHATSAPP MEMBER ID & CUSTOM MESSAGE MODAL ======
+  function buildWaMessage(m, preset) {
+    const st = getStatus(m.expiryDate);
+    if (preset === "id") {
+      return (
+        `*${config.gymName} — MEMBER ID CARD* 🏋️\n` +
+        `--------------------------\n` +
+        `🆔 *Member ID:* ${m.id}\n` +
+        `👤 *Name:* ${m.name}\n` +
+        `📞 *Phone:* ${m.phone}\n` +
+        `📋 *Plan:* ${m.planMonths} Month(s)\n` +
+        `📅 *Joining:* ${formatDateIN(m.joinDate)}\n` +
+        `⏳ *Valid Till:* ${formatDateIN(m.expiryDate)}\n` +
+        (Number(m.pendingAmount) > 0 ? `💰 *Pending Due:* ₹${m.pendingAmount}\n` : `✅ *Fees Status:* Paid\n`) +
+        `--------------------------\n` +
+        `Welcome to *${config.gymName}*! Apna Member ID (${m.id}) save rakhein. 💪`
+      );
+    }
+    if (preset === "pending") {
+      return (
+        `Hi ${m.name} (Member ID: *${m.id}*),\n\n` +
+        `Aapki *${config.gymName}* fees me *₹${m.pendingAmount || 0}* pending hai. Please jaldi desk par jama kar dein.\n\n` +
+        `Thank you! 💪`
+      );
+    }
+    let msg = `Hi ${m.name} (Member ID: *${m.id}*),\n\n`;
+    if (Number(m.pendingAmount) > 0) msg += `Aapki gym fees me ₹${m.pendingAmount} pending hai. `;
+    msg += st.code === "expired"
+      ? `Aapki *${config.gymName}* membership ${formatDateIN(m.expiryDate)} ko expire ho chuki hai. Please jaldi renew karwa lein.`
+      : `Aapki *${config.gymName}* membership ${formatDateIN(m.expiryDate)} ko expire ho rahi hai. Time pe renew karwa lein.`;
+    return msg;
+  }
+
+  function openWaModal(memberId, preset = "id") {
+    const m = state.members.find(x => String(x.id) === String(memberId));
+    if (!m) return;
+    document.getElementById("waMemberId").value = m.id;
+    document.getElementById("waMemberInfo").textContent = `${m.name} • ID: ${m.id} • 📞 ${m.phone}`;
+    document.getElementById("waMsgText").value = buildWaMessage(m, preset);
+    document.getElementById("waModal").classList.add("open");
+  }
+
+  function applyWaPreset(preset) {
+    const id = document.getElementById("waMemberId").value;
     const m = state.members.find(x => String(x.id) === String(id));
     if (!m) return;
-    const st = getStatus(m.expiryDate);
-    let msg = `Hi ${m.name}, `;
-    if (Number(m.pendingAmount) > 0) msg += `aapki gym fees me ₹${m.pendingAmount} pending hai. `;
-    msg += st.code === "expired"
-      ? `Aapki ${config.gymName} membership ${formatDateIN(m.expiryDate)} ko expire ho chuki hai. Please jaldi renew karwa lein.`
-      : `Aapki ${config.gymName} membership ${formatDateIN(m.expiryDate)} ko expire ho rahi hai. Time pe renew karwa lein.`;
+    document.getElementById("waMsgText").value = buildWaMessage(m, preset);
+  }
+
+  function sendCustomWhatsApp(e) {
+    e.preventDefault();
+    const id = document.getElementById("waMemberId").value;
+    const m = state.members.find(x => String(x.id) === String(id));
+    if (!m) return;
+    const msg = document.getElementById("waMsgText").value.trim();
+    if (!msg) return;
+    closeModal("waModal");
     window.open(`https://wa.me/${cleanPhone(m.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
+
+  function sendWhatsAppReminder(id) {
+    openWaModal(id, "reminder");
+  }
+
   function sendWhatsAppReceipt(paymentId) {
     const p = state.payments.find(x => String(x.id) === String(paymentId));
     if (!p) return;
     const m = state.members.find(x => String(x.id) === String(p.memberId));
     const msg =
-      `*${config.gymName} - FEE RECEIPT*\n--------------------------\n` +
-      `Member: ${p.memberName}\nDate: ${formatDateIN(p.date)}\nType: ${p.type}\nAmount Paid: ₹${p.amount}\n` +
-      (m ? `Valid Till: ${formatDateIN(m.expiryDate)}\nPending Due: ₹${m.pendingAmount || 0}\n` : "") +
+      `*${config.gymName} — FEE RECEIPT*\n--------------------------\n` +
+      `🆔 Member ID: ${p.memberId}\n` +
+      `👤 Member: ${p.memberName}\n` +
+      `📅 Date: ${formatDateIN(p.date)}\n` +
+      `📌 Type: ${p.type}\n` +
+      `💰 Amount Paid: ₹${p.amount}\n` +
+      (m ? `⏳ Valid Till: ${formatDateIN(m.expiryDate)}\n⚠ Pending Due: ₹${m.pendingAmount || 0}\n` : "") +
       `--------------------------\nThank you! Stay fit 💪`;
     window.open(`https://wa.me/${cleanPhone(p.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
+
   function openHistory(memberId) {
     const m = state.members.find(x => String(x.id) === String(memberId));
     const list = state.payments.filter(p => String(p.memberId) === String(memberId));
-    document.getElementById("historyTitle").textContent = `${m ? m.name : ""} — HISTORY`;
+    document.getElementById("historyTitle").textContent = `${m ? m.name + " [" + m.id + "]" : ""} — HISTORY`;
     document.getElementById("historyBody").innerHTML = list.length ? list.map(p => `
       <div class="att-row">
         <div>
@@ -1553,11 +1679,11 @@
     document.getElementById("dashExpiringList").innerHTML = expiringSoon.length ? expiringSoon.map(m => `
       <div class="att-row">
         <div>
-          <div style="font-weight:900; font-size:16px;">${m.name}</div>
+          <div style="font-weight:900; font-size:16px;">${m.name} <span class="id-tag">${m.id}</span></div>
           <div style="font-size:13px; font-weight:800; color:var(--orange);">Expires: ${formatDateIN(m.expiryDate)}</div>
         </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-green btn-sm" onclick="sendWhatsAppReminder('${m.id}')">WHATSAPP</button>
+          <button class="btn btn-green btn-sm" onclick="openWaModal('${m.id}', 'reminder')">WHATSAPP</button>
           <button class="btn btn-blue btn-sm" onclick="openRenewModal('${m.id}')">RENEW</button>
         </div>
       </div>
@@ -1567,12 +1693,12 @@
     document.getElementById("dashPendingList").innerHTML = pendingMembers.length ? pendingMembers.map(m => `
       <div class="att-row">
         <div>
-          <div style="font-weight:900; font-size:16px;">${m.name}</div>
+          <div style="font-weight:900; font-size:16px;">${m.name} <span class="id-tag">${m.id}</span></div>
           <div style="font-size:14px; font-weight:900; color:var(--red);">Baki: ₹${m.pendingAmount}</div>
         </div>
         <div style="display:flex; gap:8px;">
           <button class="btn btn-orange btn-sm" onclick="openPendingModal('${m.id}')">PAY DUE</button>
-          <button class="btn btn-green btn-sm" onclick="sendWhatsAppReminder('${m.id}')">REMIND</button>
+          <button class="btn btn-green btn-sm" onclick="openWaModal('${m.id}', 'pending')">REMIND</button>
         </div>
       </div>
     `).join("") : `<div class="empty" style="padding:12px;">Kisi ki fees pending nahi hai.</div>`;
@@ -1585,14 +1711,13 @@
     sel.innerHTML = `<option value="">All Trainers</option>` + trainers.map(t => `<option value="${t}">${t}</option>`).join("");
     sel.value = cur;
 
-    // Pre-index last payment per member for O(1) lookup
     const lastPayMap = new Map();
     for (let i = 0; i < state.payments.length; i++) {
       const mid = String(state.payments[i].memberId);
       if (!lastPayMap.has(mid)) lastPayMap.set(mid, state.payments[i]);
     }
 
-    const q = (document.getElementById("searchInput").value || "").toLowerCase();
+    const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
     const tr = sel.value;
     const list = state.members.filter(m => {
       const st = getStatus(m.expiryDate);
@@ -1601,7 +1726,7 @@
       if (currentFilter === "expired" && st.code !== "expired") return false;
       if (currentFilter === "pending" && Number(m.pendingAmount) <= 0) return false;
       if (tr && (m.trainer || "").trim() !== tr) return false;
-      if (q && !`${m.name} ${m.phone} ${m.trainer}`.toLowerCase().includes(q)) return false;
+      if (q && !`${m.id} ${m.name} ${m.phone} ${m.trainer}`.toLowerCase().includes(q)) return false;
       return true;
     });
 
@@ -1612,7 +1737,11 @@
         <div class="member-card">
           <div class="member-top">
             <div>
-              <div class="member-name"><span class="dot ${st.color}"></span><span>${m.name}</span></div>
+              <div class="member-name">
+                <span class="dot ${st.color}"></span>
+                <span>${m.name}</span>
+                <span class="id-tag">${m.id}</span>
+              </div>
               <div class="member-meta">
                 📞 ${m.phone} ${m.trainer ? "• 🏋️ " + m.trainer : ""}<br>
                 📅 ${formatDateIN(m.joinDate)} → <strong>${formatDateIN(m.expiryDate)}</strong> (${m.planMonths}m)
@@ -1624,9 +1753,9 @@
             </div>
           </div>
           <div class="member-actions">
+            <button class="btn btn-green btn-sm" onclick="openWaModal('${m.id}', 'id')">🆔 ID / MSG</button>
             <button class="btn btn-blue btn-sm" onclick="openRenewModal('${m.id}')">RENEW</button>
             ${Number(m.pendingAmount) > 0 ? `<button class="btn btn-orange btn-sm" onclick="openPendingModal('${m.id}')">PAY DUE</button>` : ""}
-            <button class="btn btn-green btn-sm" onclick="sendWhatsAppReminder('${m.id}')">WHATSAPP</button>
             ${lastPay ? `<button class="btn btn-ghost btn-sm" onclick="sendWhatsAppReceipt('${lastPay.id}')">🧾 RECEIPT</button>` : ""}
             <button class="btn btn-ghost btn-sm" onclick="openHistory('${m.id}')">HISTORY</button>
             <button class="btn btn-ghost btn-sm" onclick="openMemberModal('${m.id}')">EDIT</button>
@@ -1643,19 +1772,19 @@
     const date = dateEl.value;
     document.getElementById("attDateIN").textContent = formatDateIN(date);
 
-    const q = (document.getElementById("attSearch").value || "").toLowerCase();
+    const q = (document.getElementById("attSearch").value || "").trim().toLowerCase();
     const presentIds = new Set(state.attendance.filter(a => a.date === date).map(a => String(a.memberId)));
     document.getElementById("attCountLabel").textContent = presentIds.size;
 
-    const list = state.members.filter(m => !q || `${m.name} ${m.phone}`.toLowerCase().includes(q));
+    const list = state.members.filter(m => !q || `${m.id} ${m.name} ${m.phone}`.toLowerCase().includes(q));
     document.getElementById("attendanceList").innerHTML = list.length ? list.map(m => {
       const isPresent = presentIds.has(String(m.id));
       const st = getStatus(m.expiryDate);
       return `
         <div class="att-row">
           <div>
-            <div style="font-weight:900; font-size:16px; display:flex; align-items:center; gap:8px;">
-              <span class="dot ${st.color}"></span> ${m.name}
+            <div style="font-weight:900; font-size:16px; display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span class="dot ${st.color}"></span> ${m.name} <span class="id-tag">${m.id}</span>
             </div>
             <div style="font-size:13px; font-weight:700; color:var(--muted);">${m.phone} ${m.trainer ? "• " + m.trainer : ""}</div>
           </div>
@@ -1668,12 +1797,12 @@
   }
 
   function renderPayments() {
-    const q = (document.getElementById("paySearch").value || "").toLowerCase();
-    const list = state.payments.filter(p => !q || `${p.memberName} ${p.phone} ${p.type}`.toLowerCase().includes(q));
+    const q = (document.getElementById("paySearch").value || "").trim().toLowerCase();
+    const list = state.payments.filter(p => !q || `${p.memberId} ${p.memberName} ${p.phone} ${p.type}`.toLowerCase().includes(q));
     document.getElementById("paymentsList").innerHTML = list.length ? list.map(p => `
       <div class="att-row">
         <div>
-          <div style="font-weight:900; font-size:16px;">${p.memberName} — <span style="color:var(--green);">₹${p.amount}</span></div>
+          <div style="font-weight:900; font-size:16px;">${p.memberName} <span class="id-tag">${p.memberId}</span> — <span style="color:var(--green);">₹${p.amount}</span></div>
           <div style="font-size:13px; font-weight:700; color:var(--muted);">${formatDateIN(p.date)} • ${p.type} ${p.notes ? "• " + p.notes : ""}</div>
         </div>
         <button class="btn btn-green btn-sm" onclick="sendWhatsAppReceipt('${p.id}')">🧾 RECEIPT</button>
