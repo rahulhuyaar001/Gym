@@ -4,86 +4,126 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>BALAJI GYM — MANAGER PRO</title>
+  <meta name="theme-color" content="#060608" />
+
+  <!-- BALAJI GYM — Orange & Black Sacred Gada SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%2316110e'/><stop offset='100%' stop-color='%23060608'/></linearGradient><linearGradient id='sf' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23ffb703'/><stop offset='50%' stop-color='%23ff6a00'/><stop offset='100%' stop-color='%23d93800'/></linearGradient></defs><polygon points='32,3 58,17 58,47 32,61 6,47 6,17' fill='url(%23bg)' stroke='url(%23sf)' stroke-width='3'/><path d='M32 10 L35 16 L32 19 L29 16 Z' fill='%23ffb703'/><rect x='29.5' y='21' width='5' height='15' rx='2' fill='url(%23sf)'/><rect x='25' y='21' width='14' height='3' rx='1.5' fill='%23ffb703'/><circle cx='32' cy='43' r='10.5' fill='url(%23sf)'/><path d='M25 43 Q32 37 39 43' fill='none' stroke='%23060608' stroke-width='2' stroke-linecap='round'/><circle cx='32' cy='43' r='3' fill='%23060608'/></svg>" />
+  <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%2316110e'/><stop offset='100%' stop-color='%23060608'/></linearGradient><linearGradient id='sf' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23ffb703'/><stop offset='50%' stop-color='%23ff6a00'/><stop offset='100%' stop-color='%23d93800'/></linearGradient></defs><polygon points='32,3 58,17 58,47 32,61 6,47 6,17' fill='url(%23bg)' stroke='url(%23sf)' stroke-width='3'/><path d='M32 10 L35 16 L32 19 L29 16 Z' fill='%23ffb703'/><rect x='29.5' y='21' width='5' height='15' rx='2' fill='url(%23sf)'/><rect x='25' y='21' width='14' height='3' rx='1.5' fill='%23ffb703'/><circle cx='32' cy='43' r='10.5' fill='url(%23sf)'/><path d='M25 43 Q32 37 39 43' fill='none' stroke='%23060608' stroke-width='2' stroke-linecap='round'/><circle cx='32' cy='43' r='3' fill='%23060608'/></svg>" />
+
+  <!-- Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #07080c;
-      --surface: rgba(15, 18, 26, 0.92);
-      --surface-2: rgba(24, 29, 41, 0.95);
-      --surface-solid: #11151f;
-      --border: rgba(255, 255, 255, 0.12);
+      --bg: #060608;
+      --surface: rgba(16, 14, 18, 0.86);
+      --surface-2: rgba(26, 22, 28, 0.92);
+      --surface-solid: #110f14;
+      --border: rgba(255, 138, 43, 0.14);
+      --border-strong: rgba(255, 106, 0, 0.42);
       --text: #ffffff;
-      --muted: #a6b0c3;
-      --accent: #ef233c;
-      --accent-dark: #b91c1c;
+      --muted: #a8a2b2;
+      --accent: #ff6a00;
+      --accent-2: #ff3d00;
+      --gold: #ffb703;
       --green: #00e676;
       --orange: #ffab00;
       --red: #ff3b3b;
-      --blue: #3b82f6;
-      --radius: 16px;
-      --sidebar-w: 256px;
+      --blue: #38bdf8;
+      --radius: 18px;
+      --sidebar-w: 268px;
     }
 
     * {
-      box-sizing: border-box; margin: 0; padding: 0;
-      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
+
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* GPU-friendly fixed background */
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #09080c; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 106, 0, 0.35); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 106, 0, 0.65); }
+
+    /* GPU-friendly dark obsidian + warm Kesariya gym backdrop */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       background-image:
-        linear-gradient(135deg, rgba(7, 8, 12, 0.86) 0%, rgba(22, 6, 10, 0.80) 50%, rgba(7, 8, 12, 0.92) 100%),
+        radial-gradient(circle at 12% 10%, rgba(255, 106, 0, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(255, 61, 0, 0.14) 0%, transparent 48%),
+        linear-gradient(145deg, rgba(6, 6, 8, 0.90) 0%, rgba(18, 10, 6, 0.84) 50%, rgba(6, 6, 8, 0.96) 100%),
         url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1920&q=80");
       background-size: cover;
       background-position: center top;
       transform: translateZ(0);
     }
 
-    /* LICENSE LOCK OVERLAY */
+    /* Subtle Sacred Hanuman Gada Aura Watermark (Non-intrusive) */
+    .sacred-watermark {
+      position: fixed;
+      right: -30px;
+      bottom: -30px;
+      width: 340px;
+      height: 340px;
+      z-index: -1;
+      opacity: 0.055;
+      pointer-events: none;
+      filter: drop-shadow(0 0 24px rgba(255, 106, 0, 0.35));
+    }
+
+    .font-display { font-family: "Outfit", "Plus Jakarta Sans", sans-serif; }
+    .font-mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+
+    /* ==================== LICENSE LOCK OVERLAY ==================== */
     .license-overlay {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(5, 7, 12, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(5, 4, 7, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 18px;
     }
-    .license-overlay.open { display: flex; }
+    .license-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
     .license-box {
       width: 100%;
       max-width: 440px;
-      background: rgba(17, 21, 31, 0.96);
-      border: 1px solid rgba(239, 35, 60, 0.45);
-      border-radius: 20px;
-      padding: 28px 22px;
+      background: linear-gradient(180deg, rgba(22, 18, 24, 0.98) 0%, rgba(12, 10, 14, 0.99) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 30px 24px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8), 0 0 40px -12px rgba(255, 106, 0, 0.35);
     }
     .license-icon {
-      width: 64px; height: 64px; margin: 0 auto 14px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      width: 72px; height: 72px; margin: 0 auto 16px;
       display: grid; place-items: center;
-      font-size: 30px;
-      box-shadow: 0 8px 24px rgba(239, 35, 60, 0.45);
+      filter: drop-shadow(0 10px 24px rgba(255, 106, 0, 0.45));
     }
     .license-box h2 {
-      font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px;
+      font-family: "Outfit", sans-serif;
+      font-size: 23px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px;
     }
     .license-box p {
       font-size: 14px; color: var(--muted); font-weight: 600; margin-top: 8px; line-height: 1.5;
@@ -91,10 +131,11 @@
     .license-input {
       margin-top: 18px;
       text-align: center;
-      font-size: 17px;
-      letter-spacing: 1.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
-      font-weight: 900;
+      font-weight: 800;
       padding: 14px;
     }
     .license-err {
@@ -106,100 +147,172 @@
     }
     .lic-pill {
       width: 100%;
-      background: rgba(0, 230, 118, 0.1);
-      border: 1px solid rgba(0, 230, 118, 0.35);
+      background: rgba(0, 230, 118, 0.08);
+      border: 1px solid rgba(0, 230, 118, 0.3);
       color: var(--green);
-      padding: 9px 12px;
-      border-radius: 11px;
-      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       text-transform: uppercase;
+      letter-spacing: 0.4px;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
+    .lic-pill:hover { background: rgba(0, 230, 118, 0.15); }
     .lic-pill.warn {
-      background: rgba(255, 171, 0, 0.14);
+      background: rgba(255, 171, 0, 0.12);
       border-color: rgba(255, 171, 0, 0.45);
       color: var(--orange);
     }
 
+    /* ==================== APP SHELL & SIDEBAR ==================== */
     .app-shell { display: flex; min-height: 100vh; }
 
-    /* LEFT SIDEBAR */
     aside.sidebar {
       width: var(--sidebar-w);
       position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
-      background: rgba(10, 12, 18, 0.97);
+      background: rgba(10, 9, 13, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-right: 1px solid var(--border);
       display: flex; flex-direction: column;
       padding: 20px 14px;
-      transition: transform 0.2s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
 
     .brand {
       display: flex; align-items: center; gap: 12px;
-      padding: 6px 8px 18px;
+      padding: 4px 6px 18px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 16px;
     }
-    .brand-icon {
-      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      display: grid; place-items: center; font-weight: 900; font-size: 19px;
-      box-shadow: 0 6px 20px rgba(239, 35, 60, 0.45);
+    .brand-svg-wrap {
+      width: 46px; height: 46px; flex-shrink: 0;
+      display: grid; place-items: center;
+      filter: drop-shadow(0 6px 16px rgba(255, 106, 0, 0.38));
     }
-    .brand h1 { font-size: 18px; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase; line-height: 1.1; }
-    .sync-badge { font-size: 11px; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .brand h1 {
+      font-family: "Outfit", sans-serif;
+      font-size: 19px; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.05;
+    }
+    .sacred-sub {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      color: var(--gold);
+      margin-top: 2px;
+      opacity: 0.9;
+    }
+    .sync-badge {
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      display: flex; align-items: center; gap: 6px; margin-top: 5px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
     .dot.green { background: var(--green); box-shadow: 0 0 10px var(--green); }
     .dot.orange { background: var(--orange); box-shadow: 0 0 10px var(--orange); }
     .dot.red { background: var(--red); box-shadow: 0 0 10px var(--red); }
 
     .side-nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .nav-item {
+      position: relative;
       background: transparent; border: 1px solid transparent; color: var(--muted);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 13px 14px; border-radius: 12px; cursor: pointer;
-      font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;
-      transition: background 0.12s ease, color 0.12s ease;
+      padding: 12px 14px; border-radius: 13px; cursor: pointer;
+      font-size: 13.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.45px;
+      transition: all 0.16s ease;
     }
     .nav-item .left { display: flex; align-items: center; gap: 12px; }
-    .nav-item .ico { font-size: 19px; width: 24px; text-align: center; }
-    .nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+    .nav-item .ico { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; opacity: 0.85; }
+    .nav-item:hover { background: rgba(255, 106, 0, 0.08); color: #fff; transform: translateX(2px); }
     .nav-item.active {
-      background: linear-gradient(135deg, rgba(239,35,60,0.22), rgba(185,28,28,0.12));
-      border-color: rgba(239,35,60,0.5);
+      background: linear-gradient(135deg, rgba(255, 106, 0, 0.22), rgba(255, 61, 0, 0.08));
+      border-color: rgba(255, 106, 0, 0.45);
       color: #fff;
+      box-shadow: 0 8px 20px -8px rgba(255, 106, 0, 0.45);
+    }
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 22%; bottom: 22%;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(180deg, var(--gold), var(--accent));
     }
     .nav-pill {
-      background: var(--accent); color: #fff; font-size: 11px; font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; font-size: 11px; font-weight: 900;
       padding: 2px 8px; border-radius: 999px; display: none;
+      box-shadow: 0 0 12px rgba(255, 106, 0, 0.5);
     }
 
     .side-footer { border-top: 1px solid var(--border); padding-top: 14px; display: grid; gap: 8px; }
 
-    /* MAIN AREA */
+    /* ==================== MAIN AREA & TOPBAR ==================== */
     .main-wrap { flex: 1; margin-left: var(--sidebar-w); min-width: 0; display: flex; flex-direction: column; }
 
     header.topbar {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(10, 12, 18, 0.94);
+      background: rgba(10, 9, 13, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 22px;
+      padding: 14px 24px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .top-left { display: flex; align-items: center; gap: 12px; }
     .menu-toggle {
       display: none; background: var(--surface-2); border: 1px solid var(--border);
-      color: #fff; width: 42px; height: 42px; border-radius: 10px; font-size: 20px; cursor: pointer;
+      color: #fff; width: 42px; height: 42px; border-radius: 12px; font-size: 20px; cursor: pointer;
     }
-    .page-title { font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px; }
+    .page-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 21px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px;
+    }
     .top-actions { display: flex; gap: 8px; align-items: center; }
 
-    .sidebar-backdrop { display: none; position: fixed; inset: 0; z-index: 45; background: rgba(0,0,0,0.65); }
+    .sidebar-backdrop { display: none; position: fixed; inset: 0; z-index: 45; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(4px); }
+
+    /* Mobile Bottom Quick-Nav */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 40;
+      background: rgba(10, 9, 13, 0.95);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .mob-nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+    }
+    .mob-nav-btn.active {
+      color: var(--accent);
+      background: rgba(255, 106, 0, 0.12);
+    }
+    .mob-nav-btn svg { width: 19px; height: 19px; }
 
     @media (max-width: 860px) {
       aside.sidebar { transform: translateX(-100%); }
@@ -208,154 +321,310 @@
       .main-wrap { margin-left: 0; }
       .menu-toggle { display: inline-grid; place-items: center; }
       header.topbar { padding: 12px 14px; }
-      .page-title { font-size: 17px; }
+      .page-title { font-size: 18px; }
+      .mobile-bottom-nav { display: grid; }
+      main { padding-bottom: 104px !important; }
     }
 
-    main { max-width: 1060px; width: 100%; margin: 0 auto; padding: 20px 18px 90px; }
-    .section { display: none; }
+    main { max-width: 1080px; width: 100%; margin: 0 auto; padding: 22px 20px 80px; }
+    .section { display: none; animation: fadeSlide 0.22s ease; }
     .section.active { display: block; }
 
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ==================== KPI STATS GRID ==================== */
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
     @media (min-width: 760px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
     .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px; box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(24, 20, 26, 0.88) 0%, rgba(14, 12, 16, 0.94) 100%);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .stat-label { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px; }
-    .stat-value { font-size: 28px; font-weight: 900; line-height: 1.1; }
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--accent), var(--gold), transparent);
+      opacity: 0.7;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+    .stat-label {
+      font-size: 11px; font-weight: 800; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px;
+    }
+    .stat-value {
+      font-family: "JetBrains Mono", "Outfit", sans-serif;
+      font-size: 27px; font-weight: 800; line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
     .stat-value.green { color: var(--green); }
-    .stat-value.orange { color: var(--orange); }
+    .stat-value.orange { color: var(--gold); }
     .stat-value.red { color: var(--red); }
 
+    /* ==================== CARDS & INPUTS ==================== */
     .card {
       background: var(--surface);
-      border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px; margin-bottom: 16px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55);
     }
     .card-title {
-      font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px;
+      font-family: "Outfit", sans-serif;
+      font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
       margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
 
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     input, select, textarea {
-      background: rgba(8, 10, 15, 0.95); border: 1px solid var(--border); color: var(--text);
-      padding: 12px 14px; border-radius: 12px; font-size: 15px; font-weight: 700; outline: none; width: 100%;
+      background: rgba(8, 7, 11, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     textarea { resize: vertical; line-height: 1.5; font-weight: 600; }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    input[readonly] { opacity: 0.85; color: var(--orange); cursor: default; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.18);
+    }
+    input[readonly] { opacity: 0.9; color: var(--gold); cursor: default; font-family: "JetBrains Mono", monospace; }
     .toolbar input { flex: 1 1 220px; }
-    .toolbar select { flex: 0 1 180px; }
+    .toolbar select { flex: 0 1 190px; }
 
     .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
     .chip {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
-      padding: 9px 15px; border-radius: 999px; font-size: 13px; font-weight: 800;
-      cursor: pointer; white-space: nowrap;
+      padding: 8px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
     }
-    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .chip:hover { color: #fff; border-color: var(--border-strong); }
+    .chip.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; border-color: transparent;
+      box-shadow: 0 6px 16px -4px rgba(255, 106, 0, 0.55);
+    }
 
+    /* ==================== BUTTONS ==================== */
     .btn {
       border: 1px solid transparent; border-radius: 11px; padding: 11px 15px;
-      font-size: 14px; font-weight: 800; cursor: pointer;
+      font-size: 13px; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      text-transform: uppercase; letter-spacing: 0.3px;
-      transition: transform 0.08s ease;
+      text-transform: uppercase; letter-spacing: 0.4px;
+      transition: transform 0.1s ease, box-shadow 0.18s ease, background 0.15s ease;
     }
     .btn:active { transform: scale(0.96); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; }
-    .btn-green { background: rgba(0, 230, 118, 0.14); color: var(--green); border-color: rgba(0, 230, 118, 0.4); }
-    .btn-orange { background: rgba(255, 171, 0, 0.14); color: var(--orange); border-color: rgba(255, 171, 0, 0.4); }
-    .btn-blue { background: rgba(59, 130, 246, 0.16); color: #60a5fa; border-color: rgba(59, 130, 246, 0.4); }
-    .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border); }
-    .btn-danger { background: rgba(255, 59, 59, 0.14); color: #ff6b6b; border-color: rgba(255, 59, 59, 0.4); }
-    .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 9px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px -6px rgba(255, 106, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .btn-primary:hover { box-shadow: 0 12px 24px -6px rgba(255, 106, 0, 0.72); }
+    .btn-green { background: rgba(0, 230, 118, 0.12); color: var(--green); border-color: rgba(0, 230, 118, 0.35); }
+    .btn-green:hover { background: rgba(0, 230, 118, 0.2); }
+    .btn-orange { background: rgba(255, 183, 3, 0.12); color: var(--gold); border-color: rgba(255, 183, 3, 0.38); }
+    .btn-orange:hover { background: rgba(255, 183, 3, 0.2); }
+    .btn-blue { background: rgba(56, 189, 248, 0.13); color: var(--blue); border-color: rgba(56, 189, 248, 0.35); }
+    .btn-blue:hover { background: rgba(56, 189, 248, 0.22); }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border-color: rgba(255, 255, 255, 0.12); }
+    .btn-ghost:hover { border-color: var(--border-strong); background: rgba(255, 106, 0, 0.08); }
+    .btn-danger { background: rgba(255, 59, 59, 0.12); color: #ff6b6b; border-color: rgba(255, 59, 59, 0.35); }
+    .btn-danger:hover { background: rgba(255, 59, 59, 0.22); }
+    .btn-sm { padding: 8px 12px; font-size: 11.5px; border-radius: 9px; }
 
+    /* ==================== MEMBER & ATTENDANCE CARDS ==================== */
     .member-card {
-      background: var(--surface);
-      border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px; margin-bottom: 12px;
+      background: linear-gradient(180deg, rgba(21, 18, 24, 0.88) 0%, rgba(14, 12, 17, 0.94) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
       contain: content;
+      transition: border-color 0.18s ease, transform 0.18s ease;
     }
+    .member-card:hover { border-color: var(--border-strong); }
     .member-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .member-name { font-size: 19px; font-weight: 900; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .member-identity { display: flex; align-items: flex-start; gap: 12px; }
+    .avatar-badge {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(255, 106, 0, 0.24), rgba(255, 61, 0, 0.08));
+      border: 1px solid rgba(255, 106, 0, 0.38);
+      color: var(--gold);
+      font-family: "Outfit", sans-serif;
+      font-weight: 900; font-size: 15px;
+      display: grid; place-items: center;
+      text-transform: uppercase;
+    }
+    .member-name {
+      font-family: "Outfit", sans-serif;
+      font-size: 18px; font-weight: 800; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
     .id-tag {
-      font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 7px;
-      background: rgba(59, 130, 246, 0.18); color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.4); letter-spacing: 0.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 7px;
+      background: rgba(255, 106, 0, 0.14); color: var(--gold);
+      border: 1px solid rgba(255, 106, 0, 0.35); letter-spacing: 0.4px;
     }
-    .member-meta { font-size: 14px; font-weight: 600; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+    .member-meta { font-size: 13.5px; font-weight: 600; color: var(--muted); margin-top: 5px; line-height: 1.6; }
     .badge {
-      font-size: 12px; font-weight: 900; padding: 4px 11px; border-radius: 999px;
-      white-space: nowrap; text-transform: uppercase;
+      font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+      white-space: nowrap; text-transform: uppercase; letter-spacing: 0.4px;
     }
-    .badge.green { background: rgba(0,230,118,0.16); color: var(--green); }
-    .badge.orange { background: rgba(255,171,0,0.16); color: var(--orange); }
-    .badge.red { background: rgba(255,59,59,0.2); color: #ff6b6b; }
+    .badge.green { background: rgba(0, 230, 118, 0.14); color: var(--green); border: 1px solid rgba(0, 230, 118, 0.25); }
+    .badge.orange { background: rgba(255, 171, 0, 0.14); color: var(--gold); border: 1px solid rgba(255, 171, 0, 0.28); }
+    .badge.red { background: rgba(255, 59, 59, 0.16); color: #ff6b6b; border: 1px solid rgba(255, 59, 59, 0.3); }
     .member-actions {
       display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 12px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .att-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       padding: 14px 16px; background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 13px; margin-bottom: 10px;
+      border-radius: 14px; margin-bottom: 10px;
       contain: content;
+      transition: border-color 0.15s ease;
     }
+    .att-row:hover { border-color: var(--border-strong); }
     .att-toggle {
-      padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 900; cursor: pointer;
-      border: 1px solid var(--border); background: #0b0d13; color: var(--muted); text-transform: uppercase;
-      transition: background 0.1s ease, color 0.1s ease;
+      padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 900; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.15); background: #09080c; color: var(--muted); text-transform: uppercase;
+      transition: all 0.14s ease; letter-spacing: 0.4px;
     }
-    .att-toggle.present { background: var(--green); color: #04210f; border-color: var(--green); }
+    .att-toggle:hover { border-color: var(--accent); color: #fff; }
+    .att-toggle.present {
+      background: linear-gradient(135deg, #00e676, #00c853);
+      color: #041d0d; border-color: transparent;
+      box-shadow: 0 6px 18px -4px rgba(0, 230, 118, 0.55);
+    }
 
+    /* ==================== MODALS ==================== */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,0.82);
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(4, 3, 6, 0.82);
+      backdrop-filter: blur(8px);
       display: none; align-items: center; justify-content: center; padding: 14px;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.16s ease; }
     .modal {
-      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px;
-      width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; padding: 20px;
+      background: linear-gradient(180deg, #17131b 0%, #0e0c11 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+      animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .modal-head h3 { font-size: 19px; font-weight: 900; text-transform: uppercase; }
+    .modal-head h3 {
+      font-family: "Outfit", sans-serif;
+      font-size: 19px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4px;
+    }
     .form-grid { display: grid; gap: 12px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 5px; }
+    label { font-size: 11.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; display: block; margin-bottom: 5px; }
     .modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
 
+    /* ==================== PUBLIC QR VIEWS ==================== */
     .public-view { display: none; max-width: 520px; margin: 28px auto; padding: 16px; }
-    .join-hero { text-align: center; margin-bottom: 20px; }
-    .join-hero h2 { font-size: 28px; font-weight: 900; text-transform: uppercase; margin-top: 10px; }
-    .join-hero p { font-size: 15px; color: var(--muted); font-weight: 600; margin-top: 6px; }
+    .join-hero { text-align: center; margin-bottom: 22px; }
+    .join-hero h2 {
+      font-family: "Outfit", sans-serif;
+      font-size: 27px; font-weight: 900; text-transform: uppercase; margin-top: 10px; letter-spacing: 0.5px;
+    }
+    .join-hero p { font-size: 14.5px; color: var(--muted); font-weight: 600; margin-top: 6px; }
 
     .qr-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .qr-box { background: #ffffff; padding: 14px; border-radius: 16px; display: inline-block; margin: 12px auto; }
+    .qr-box { background: #ffffff; padding: 14px; border-radius: 18px; display: inline-block; margin: 12px auto; box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
     .qr-box img { display: block; width: 230px; height: 230px; }
 
     .wa-presets { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .toast {
       position: fixed; top: 20px; right: 20px; z-index: 250;
-      background: #111827; color: #fff; padding: 12px 18px; border-radius: 12px;
-      font-size: 14px; font-weight: 800; border: 2px solid var(--accent);
-      display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      background: #141118; color: #fff; padding: 12px 18px; border-radius: 13px;
+      font-size: 13.5px; font-weight: 800; border: 1.5px solid var(--accent);
+      display: none; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 20px -6px rgba(255, 106, 0, 0.55);
     }
-    .empty { text-align: center; color: var(--muted); padding: 26px 12px; font-size: 14px; font-weight: 700; }
+    .empty { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 14px; font-weight: 700; }
   </style>
 </head>
 <body>
 
+<!-- Subtle Sacred Hanuman Gada Aura Watermark -->
+<svg class="sacred-watermark" viewBox="0 0 200 200" aria-hidden="true">
+  <defs>
+    <linearGradient id="wmGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffb703" />
+      <stop offset="55%" stop-color="#ff6a00" />
+      <stop offset="100%" stop-color="#d93800" />
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="90" fill="none" stroke="url(#wmGrad)" stroke-width="2" stroke-dasharray="6 8" />
+  <path d="M100 20 L108 38 L100 46 L92 38 Z" fill="url(#wmGrad)" />
+  <rect x="93" y="52" width="14" height="54" rx="5" fill="url(#wmGrad)" />
+  <rect x="80" y="52" width="40" height="8" rx="4" fill="url(#wmGrad)" />
+  <circle cx="100" cy="134" r="36" fill="url(#wmGrad)" />
+  <path d="M74 134 Q100 112 126 134" fill="none" stroke="#060608" stroke-width="5" stroke-linecap="round" />
+  <path d="M78 148 Q100 132 122 148" fill="none" stroke="#060608" stroke-width="4" stroke-linecap="round" />
+  <circle cx="100" cy="134" r="9" fill="#060608" />
+</svg>
+
 <!-- ==================== 0. SUBSCRIPTION LICENSE LOCK ==================== -->
 <div id="licenseOverlay" class="license-overlay">
   <div class="license-box">
-    <div class="license-icon">🔐</div>
+    <div class="license-icon">
+      <svg viewBox="0 0 64 64" width="68" height="68" aria-label="Balaji Gym Sacred Emblem">
+        <defs>
+          <linearGradient id="licBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1b1410" />
+            <stop offset="100%" stop-color="#09080b" />
+          </linearGradient>
+          <linearGradient id="licSf" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffb703" />
+            <stop offset="55%" stop-color="#ff6a00" />
+            <stop offset="100%" stop-color="#d93800" />
+          </linearGradient>
+        </defs>
+        <polygon points="32,3 58,17 58,47 32,61 6,47 6,17" fill="url(#licBg)" stroke="url(#licSf)" stroke-width="2.5" />
+        <path d="M32 10 L35 16 L32 19 L29 16 Z" fill="#ffb703" />
+        <rect x="29.5" y="21" width="5" height="15" rx="2" fill="url(#licSf)" />
+        <rect x="25" y="21" width="14" height="3" rx="1.5" fill="#ffb703" />
+        <circle cx="32" cy="43" r="10.5" fill="url(#licSf)" />
+        <path d="M25 43 Q32 37 39 43" fill="none" stroke="#09080b" stroke-width="2" stroke-linecap="round" />
+        <circle cx="32" cy="43" r="3" fill="#09080b" />
+      </svg>
+    </div>
+    <div style="font-size:11px; font-weight:800; letter-spacing:1.2px; color:var(--gold); margin-bottom:4px;">॥ श्री बालाजी ॥</div>
     <h2 id="licHeading">ACTIVATE SUBSCRIPTION</h2>
     <p id="licSubtext">App use karne ke liye apna valid Subscription License Key enter karein.</p>
     <form onsubmit="activateLicenseKey(event)">
@@ -368,7 +637,7 @@
         required
       />
       <div id="licError" class="license-err"></div>
-      <button type="submit" class="btn btn-primary" style="width:100%; padding:14px; margin-top:10px; font-size:15px;">
+      <button type="submit" class="btn btn-primary" style="width:100%; padding:14px; margin-top:10px; font-size:14.5px;">
         🔑 ACTIVATE / UNLOCK APP
       </button>
     </form>
@@ -382,7 +651,18 @@
 <!-- ==================== 1. PUBLIC SELF-JOIN (?join=1) ==================== -->
 <div id="publicJoinView" class="public-view">
   <div class="join-hero">
-    <div class="brand-icon" style="margin:0 auto; width:64px; height:64px; font-size:26px;">BG</div>
+    <div style="width:68px; height:68px; margin:0 auto; filter:drop-shadow(0 8px 20px rgba(255,106,0,0.45));">
+      <svg viewBox="0 0 64 64" width="68" height="68">
+        <polygon points="32,3 58,17 58,47 32,61 6,47 6,17" fill="#120e10" stroke="#ff6a00" stroke-width="2.5" />
+        <path d="M32 10 L35 16 L32 19 L29 16 Z" fill="#ffb703" />
+        <rect x="29.5" y="21" width="5" height="15" rx="2" fill="#ff6a00" />
+        <rect x="25" y="21" width="14" height="3" rx="1.5" fill="#ffb703" />
+        <circle cx="32" cy="43" r="10.5" fill="#ff6a00" />
+        <path d="M25 43 Q32 37 39 43" fill="none" stroke="#060608" stroke-width="2" stroke-linecap="round" />
+        <circle cx="32" cy="43" r="3" fill="#060608" />
+      </svg>
+    </div>
+    <div class="sacred-sub" style="margin-top:8px;">॥ श्री बालाजी ॥</div>
     <h2 id="pubGymTitle">BALAJI GYM — JOINING</h2>
     <p>Apni details bharo — Admin approve karte hi membership active ho jayegi.</p>
   </div>
@@ -420,7 +700,7 @@
         <label>Koi Note (Optional)</label>
         <input type="text" id="pubNotes" placeholder="e.g. Weight loss / Muscle gain" />
       </div>
-      <button type="submit" id="pubSubmitBtn" class="btn btn-primary" style="width:100%; padding:15px; font-size:16px;">
+      <button type="submit" id="pubSubmitBtn" class="btn btn-primary" style="width:100%; padding:15px; font-size:15.5px;">
         SUBMIT JOINING REQUEST
       </button>
     </form>
@@ -428,7 +708,7 @@
 
   <div class="card" id="pubSuccessCard" style="display:none; text-align:center; padding:32px 20px;">
     <div style="font-size:52px; margin-bottom:10px;">✅</div>
-    <h3 style="font-size:24px; font-weight:900; color:var(--green);">REQUEST SENT!</h3>
+    <h3 class="font-display" style="font-size:24px; font-weight:900; color:var(--green);">REQUEST SENT!</h3>
     <p style="font-size:15px; color:var(--muted); margin-top:10px; line-height:1.5;">
       Aapki joining details BALAJI GYM Admin ke paas pahunch gayi hain. Desk pe fees jama kar dein, Admin turant approve kar denge.
     </p>
@@ -439,18 +719,29 @@
 <!-- ==================== 2. PUBLIC SELF-ATTENDANCE (?attend=1) ==================== -->
 <div id="publicAttendView" class="public-view">
   <div class="join-hero">
-    <div class="brand-icon" style="margin:0 auto; width:64px; height:64px; font-size:26px;">✅</div>
+    <div style="width:68px; height:68px; margin:0 auto; filter:drop-shadow(0 8px 20px rgba(255,106,0,0.45));">
+      <svg viewBox="0 0 64 64" width="68" height="68">
+        <polygon points="32,3 58,17 58,47 32,61 6,47 6,17" fill="#120e10" stroke="#ff6a00" stroke-width="2.5" />
+        <path d="M32 10 L35 16 L32 19 L29 16 Z" fill="#ffb703" />
+        <rect x="29.5" y="21" width="5" height="15" rx="2" fill="#ff6a00" />
+        <rect x="25" y="21" width="14" height="3" rx="1.5" fill="#ffb703" />
+        <circle cx="32" cy="43" r="10.5" fill="#ff6a00" />
+        <path d="M25 43 Q32 37 39 43" fill="none" stroke="#060608" stroke-width="2" stroke-linecap="round" />
+        <circle cx="32" cy="43" r="3" fill="#060608" />
+      </svg>
+    </div>
+    <div class="sacred-sub" style="margin-top:8px;">॥ श्री बालाजी ॥</div>
     <h2 id="pubAttendTitle">BALAJI GYM — ATTENDANCE</h2>
-    <p id="pubAttendDateLabel" style="color:var(--orange); font-weight:800;"></p>
+    <p id="pubAttendDateLabel" class="font-mono" style="color:var(--gold); font-weight:800;"></p>
   </div>
 
   <div class="card" id="pubAttendFormCard">
     <form class="form-grid" onsubmit="submitPublicAttendance(event)">
       <div>
         <label>Apna Registered Phone Number Daalo *</label>
-        <input type="tel" inputmode="numeric" id="attPhoneInput" required placeholder="10 digit mobile number" style="font-size:22px; text-align:center; letter-spacing:2px; padding:16px;" />
+        <input type="tel" inputmode="numeric" id="attPhoneInput" required placeholder="10 digit mobile number" class="font-mono" style="font-size:22px; text-align:center; letter-spacing:2px; padding:16px;" />
       </div>
-      <button type="submit" id="attSubmitBtn" class="btn btn-primary" style="width:100%; padding:16px; font-size:17px;">
+      <button type="submit" id="attSubmitBtn" class="btn btn-primary" style="width:100%; padding:16px; font-size:16px;">
         ✓ MARK PRESENT TODAY
       </button>
     </form>
@@ -458,7 +749,7 @@
 
   <div class="card" id="pubAttendResultCard" style="display:none; text-align:center; padding:30px 20px;">
     <div id="attResIcon" style="font-size:56px; margin-bottom:10px;">✅</div>
-    <h3 id="attResHeading" style="font-size:24px; font-weight:900;">ATTENDANCE MARKED!</h3>
+    <h3 id="attResHeading" class="font-display" style="font-size:24px; font-weight:900;">ATTENDANCE MARKED!</h3>
     <div id="attResDetails" style="margin-top:14px; font-size:16px; font-weight:700; line-height:1.7;"></div>
     <button class="btn btn-ghost" style="margin-top:22px;" onclick="resetPublicAttendance()">Dobara Try / Dusra Member</button>
   </div>
@@ -470,9 +761,31 @@
 
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="brand-icon">BG</div>
+      <div class="brand-svg-wrap">
+        <svg viewBox="0 0 64 64" width="46" height="46" aria-label="Balaji Gym Emblem">
+          <defs>
+            <linearGradient id="sbBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e1510" />
+              <stop offset="100%" stop-color="#09080c" />
+            </linearGradient>
+            <linearGradient id="sbSf" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffb703" />
+              <stop offset="55%" stop-color="#ff6a00" />
+              <stop offset="100%" stop-color="#d93800" />
+            </linearGradient>
+          </defs>
+          <polygon points="32,3 58,17 58,47 32,61 6,47 6,17" fill="url(#sbBg)" stroke="url(#sbSf)" stroke-width="2.5" />
+          <path d="M32 10 L35 16 L32 19 L29 16 Z" fill="#ffb703" />
+          <rect x="29.5" y="21" width="5" height="15" rx="2" fill="url(#sbSf)" />
+          <rect x="25" y="21" width="14" height="3" rx="1.5" fill="#ffb703" />
+          <circle cx="32" cy="43" r="10.5" fill="url(#sbSf)" />
+          <path d="M25 43 Q32 37 39 43" fill="none" stroke="#09080c" stroke-width="2" stroke-linecap="round" />
+          <circle cx="32" cy="43" r="3" fill="#09080c" />
+        </svg>
+      </div>
       <div>
         <h1 id="gymNameTitle">BALAJI GYM</h1>
+        <div class="sacred-sub">॥ श्री बालाजी ॥</div>
         <div class="sync-badge">
           <span class="dot orange" id="syncDot"></span>
           <span id="syncText">Connecting...</span>
@@ -481,21 +794,36 @@
     </div>
 
     <nav class="side-nav">
-      <button class="nav-item active" onclick="switchTab('dashboard', 'Dashboard', this)">
-        <span class="left"><span class="ico">📊</span>Dashboard</span>
+      <button class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard', 'Dashboard', this)">
+        <span class="left">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+          Dashboard
+        </span>
       </button>
-      <button class="nav-item" onclick="switchTab('members', 'Members', this)">
-        <span class="left"><span class="ico">👥</span>Members</span>
+      <button class="nav-item" data-tab="members" onclick="switchTab('members', 'Members', this)">
+        <span class="left">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          Members
+        </span>
       </button>
-      <button class="nav-item" onclick="switchTab('requests', 'QR Requests', this)">
-        <span class="left"><span class="ico">📲</span>QR Requests</span>
+      <button class="nav-item" data-tab="requests" onclick="switchTab('requests', 'QR Requests', this)">
+        <span class="left">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M14 20h6"/></svg></span>
+          QR Requests
+        </span>
         <span class="nav-pill" id="reqNavPill">0</span>
       </button>
-      <button class="nav-item" onclick="switchTab('attendance', 'Attendance', this)">
-        <span class="left"><span class="ico">✅</span>Attendance</span>
+      <button class="nav-item" data-tab="attendance" onclick="switchTab('attendance', 'Attendance', this)">
+        <span class="left">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+          Attendance
+        </span>
       </button>
-      <button class="nav-item" onclick="switchTab('payments', 'Payments & Fees', this)">
-        <span class="left"><span class="ico">💳</span>Payments</span>
+      <button class="nav-item" data-tab="payments" onclick="switchTab('payments', 'Payments & Fees', this)">
+        <span class="left">
+          <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+          Payments
+        </span>
       </button>
     </nav>
 
@@ -513,10 +841,10 @@
   <div class="main-wrap">
     <header class="topbar">
       <div class="top-left">
-        <button class="menu-toggle" onclick="toggleSidebar(true)">☰</button>
+        <button class="menu-toggle" onclick="toggleSidebar(true)" aria-label="Open Menu">☰</button>
         <div>
           <div class="page-title" id="pageTitle">Dashboard</div>
-          <div style="font-size:12px; color:var(--muted); font-weight:700;" id="todayDateHeader"></div>
+          <div class="font-mono" style="font-size:11.5px; color:var(--muted); font-weight:700;" id="todayDateHeader"></div>
         </div>
       </div>
       <div class="top-actions">
@@ -536,7 +864,7 @@
           </div>
           <div class="stat-card">
             <div class="stat-label">Active / Expired</div>
-            <div class="stat-value"><span class="green" id="stActive">0</span> / <span class="red" id="stExpired">0</span></div>
+            <div class="stat-value"><span class="green" id="stActive">0</span> <span style="opacity:0.35;font-size:20px;">/</span> <span class="red" id="stExpired">0</span></div>
           </div>
           <div class="stat-card">
             <div class="stat-label">Month Income</div>
@@ -544,7 +872,7 @@
           </div>
           <div class="stat-card">
             <div class="stat-label">Pending / Present</div>
-            <div class="stat-value"><span class="orange" id="stPending">₹0</span> · <span id="stTodayAtt">0</span></div>
+            <div class="stat-value"><span class="orange" id="stPending">₹0</span> <span style="opacity:0.35;">·</span> <span id="stTodayAtt">0</span></div>
           </div>
         </div>
 
@@ -599,7 +927,7 @@
             <button class="btn btn-primary btn-sm" onclick="openQrModal('join')">Show Join QR</button>
           </div>
           <p style="font-size:14px; color:var(--muted); font-weight:600;">
-            Members QR scan karke jo details bharenge wo yahan dikhengi. Aap bas <strong>Approve</strong> dabao.
+            Members QR scan karke jo details bharenge wo yahan dikhengi. Aap bas <strong style="color:#fff;">Approve</strong> dabao.
           </p>
         </div>
         <div id="requestsList"></div>
@@ -616,9 +944,9 @@
             <input type="date" id="attDate" onchange="renderAttendance()" />
             <input type="text" id="attSearch" placeholder="Member ID (BG-101), naam ya phone dhundo..." oninput="debouncedRenderAttendance()" />
           </div>
-          <div style="margin-top:12px; font-size:15px; font-weight:800; color:var(--muted);">
-            Selected Date (<span id="attDateIN"></span>) Present:
-            <strong style="color:var(--green); font-size:19px;" id="attCountLabel">0</strong>
+          <div style="margin-top:12px; font-size:14.5px; font-weight:800; color:var(--muted);">
+            Selected Date (<span id="attDateIN" class="font-mono" style="color:#fff;"></span>) Present:
+            <strong class="font-mono" style="color:var(--green); font-size:19px;" id="attCountLabel">0</strong>
           </div>
         </div>
         <div id="attendanceList"></div>
@@ -633,6 +961,30 @@
       </section>
     </main>
   </div>
+
+  <!-- Mobile One-Thumb Bottom Nav -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button class="mob-nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard', 'Dashboard')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      Home
+    </button>
+    <button class="mob-nav-btn" data-tab="members" onclick="switchTab('members', 'Members')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      Members
+    </button>
+    <button class="mob-nav-btn" data-tab="requests" onclick="switchTab('requests', 'QR Requests')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M14 20h6"/></svg>
+      Requests
+    </button>
+    <button class="mob-nav-btn" data-tab="attendance" onclick="switchTab('attendance', 'Attendance')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      Attend
+    </button>
+    <button class="mob-nav-btn" data-tab="payments" onclick="switchTab('payments', 'Payments & Fees')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      Fees
+    </button>
+  </nav>
 </div>
 
 <!-- WHATSAPP MESSAGE & MEMBER ID MODAL -->
@@ -644,7 +996,7 @@
     </div>
     <form class="form-grid" onsubmit="sendCustomWhatsApp(event)">
       <input type="hidden" id="waMemberId" />
-      <div id="waMemberInfo" style="font-size:15px; font-weight:800; color:var(--green);"></div>
+      <div id="waMemberInfo" style="font-size:14.5px; font-weight:800; color:var(--green);"></div>
       <div>
         <label>Quick Message Template Chuno</label>
         <div class="wa-presets">
@@ -676,7 +1028,7 @@
       <button class="btn btn-sm btn-primary" id="qrTabJoin" onclick="switchQrMode('join')">🆕 Joining QR</button>
       <button class="btn btn-sm btn-ghost" id="qrTabAttend" onclick="switchQrMode('attend')">✅ Attendance QR</button>
     </div>
-    <p id="qrDesc" style="font-size:14px; color:var(--muted); font-weight:700;"></p>
+    <p id="qrDesc" style="font-size:13.5px; color:var(--muted); font-weight:700;"></p>
     <div class="qr-box"><img id="qrImg" alt="Gym QR Code" /></div>
     <div style="text-align:left; margin-top:8px;">
       <label>Live Link</label>
@@ -699,7 +1051,7 @@
     </div>
     <form class="form-grid" onsubmit="confirmApprove(event)">
       <input type="hidden" id="apReqId" />
-      <div id="apInfo" style="font-size:15px; font-weight:800; color:var(--green);"></div>
+      <div id="apInfo" style="font-size:14.5px; font-weight:800; color:var(--green);"></div>
       <div>
         <label>Auto Member ID</label>
         <input type="text" id="apMemberIdPreview" readonly />
@@ -799,7 +1151,7 @@
           <input type="number" id="mPaidAmount" required min="0" oninput="autoCalcPending()" />
         </div>
       </div>
-      <div style="font-size:15px; color:var(--orange); font-weight:900;" id="mPendingPreview">Pending Fees: ₹0</div>
+      <div class="font-mono" style="font-size:15px; color:var(--gold); font-weight:800;" id="mPendingPreview">Pending Fees: ₹0</div>
       <div class="modal-foot">
         <button type="button" class="btn btn-ghost" onclick="closeModal('memberModal')">Cancel</button>
         <button type="submit" class="btn btn-primary">SAVE MEMBER</button>
@@ -817,7 +1169,7 @@
     </div>
     <form class="form-grid" onsubmit="confirmRenew(event)">
       <input type="hidden" id="rMemberId" />
-      <div id="rMemberInfo" style="font-size:15px; font-weight:800; color:var(--orange);"></div>
+      <div id="rMemberInfo" style="font-size:14.5px; font-weight:800; color:var(--gold);"></div>
       <div class="form-row">
         <div>
           <label>Naya Plan</label>
@@ -860,7 +1212,7 @@
     </div>
     <form class="form-grid" onsubmit="confirmPayPending(event)">
       <input type="hidden" id="pMemberId" />
-      <div id="pMemberInfo" style="font-size:15px; font-weight:800; color:var(--red);"></div>
+      <div id="pMemberInfo" style="font-size:14.5px; font-weight:800; color:var(--red);"></div>
       <div>
         <label>Kitne Paise Jama Hue (₹) *</label>
         <input type="number" id="pAmount" required min="1" />
@@ -948,6 +1300,11 @@
   const debouncedRenderMembers = debounce(() => renderMembers(), 100);
   const debouncedRenderAttendance = debounce(() => renderAttendance(), 100);
   const debouncedRenderPayments = debounce(() => renderPayments(), 100);
+
+  function getInitials(name) {
+    const parts = String(name || "M").trim().split(/\s+/);
+    return (parts[0][0] + (parts[1] ? parts[1][0] : "")).toUpperCase();
+  }
 
   // ====== SUBSCRIPTION KEY VALIDATOR ======
   function computeLicenseSig(expCode, nonce) {
@@ -1357,12 +1714,13 @@
     document.getElementById("sidebarBackdrop").classList.toggle("open", open);
   }
 
-  function switchTab(tab, title, btn) {
+  function switchTab(tab, title) {
     currentTab = tab;
     document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
     document.getElementById("sec-" + tab).classList.add("active");
-    document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
-    if (btn) btn.classList.add("active");
+    document.querySelectorAll(".nav-item, .mob-nav-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.tab === tab);
+    });
     document.getElementById("pageTitle").textContent = title;
     toggleSidebar(false);
     renderActiveTab();
@@ -1428,7 +1786,7 @@
     if (res.status === "already_marked") {
       icon.textContent = "👍";
       heading.textContent = "AAJ KI ATTENDANCE LAG CHUKI HAI";
-      heading.style.color = "var(--orange)";
+      heading.style.color = "var(--gold)";
     } else {
       icon.textContent = "✅";
       heading.textContent = "WELCOME, " + String(m.name || "MEMBER").toUpperCase() + "!";
@@ -1439,7 +1797,7 @@
       <div style="font-size:20px; color:#fff; margin-bottom:6px;">${m.name || ""}</div>
       ${m.id ? `<div style="margin-bottom:8px;"><span class="id-tag">ID: ${m.id}</span></div>` : ""}
       <div>Status: <span class="badge ${st.color}">${st.label}</span></div>
-      <div style="margin-top:8px; color:var(--muted);">Valid Till: <strong style="color:#fff;">${formatDateIN(m.expiryDate)}</strong></div>
+      <div style="margin-top:8px; color:var(--muted);">Valid Till: <strong class="font-mono" style="color:#fff;">${formatDateIN(m.expiryDate)}</strong></div>
       ${Number(m.pendingAmount) > 0 ? `<div style="margin-top:8px; color:var(--red);">⚠ Pending Fees: ₹${m.pendingAmount}</div>` : ""}
     `;
   }
@@ -1511,9 +1869,10 @@
     const w = window.open("", "_blank");
     w.document.write(`
       <html><body style="font-family:sans-serif;text-align:center;padding:40px;">
-        <h1 style="font-size:40px;margin-bottom:8px;">${config.gymName}</h1>
-        <p style="font-size:22px;font-weight:900;color:#d32f2f;">${subtitle}</p>
-        <img src="${qrSrc}" style="width:320px;height:320px;margin:24px 0;border:5px solid #000;padding:12px;border-radius:16px;" />
+        <div style="font-size:16px;font-weight:800;color:#ff6a00;letter-spacing:1px;">॥ श्री बालाजी ॥</div>
+        <h1 style="font-size:40px;margin:6px 0 8px;">${config.gymName}</h1>
+        <p style="font-size:22px;font-weight:900;color:#d93800;">${subtitle}</p>
+        <img src="${qrSrc}" style="width:320px;height:320px;margin:24px 0;border:5px solid #ff6a00;padding:12px;border-radius:16px;" />
         <p style="font-size:18px;font-weight:bold;">${footer}</p>
         <script>window.onload=()=>window.print();<\/script>
       </body></html>
@@ -1860,8 +2219,8 @@
     document.getElementById("historyBody").innerHTML = list.length ? list.map(p => `
       <div class="att-row">
         <div>
-          <div style="font-weight:900; font-size:16px;">₹${p.amount} · ${p.type}</div>
-          <div style="font-size:13px; color:var(--muted); font-weight:700;">${formatDateIN(p.date)} ${p.notes ? "• " + p.notes : ""}</div>
+          <div class="font-mono" style="font-weight:800; font-size:15.5px;">₹${p.amount} · <span style="font-family:'Plus Jakarta Sans',sans-serif;">${p.type}</span></div>
+          <div style="font-size:12.5px; color:var(--muted); font-weight:700;">${formatDateIN(p.date)} ${p.notes ? "• " + p.notes : ""}</div>
         </div>
         <button class="btn btn-green btn-sm" onclick="sendWhatsAppReceipt('${p.id}')">RECEIPT</button>
       </div>
@@ -1888,13 +2247,16 @@
     const count = state.requests.length;
     updateRequestBadge();
     const html = count ? state.requests.map(r => `
-      <div class="member-card" style="border-color:rgba(239,35,60,0.5);">
+      <div class="member-card" style="border-color:rgba(255,106,0,0.45);">
         <div class="member-top">
-          <div>
-            <div class="member-name">🆕 ${r.name}</div>
-            <div class="member-meta">
-              📞 ${r.phone} • 🗓 ${r.planMonths} Month Plan (From ${formatDateIN(r.joinDate)})<br>
-              ${r.trainer ? "🏋️ " + r.trainer : ""} ${r.notes ? "• 📝 " + r.notes : ""}
+          <div class="member-identity">
+            <div class="avatar-badge">${getInitials(r.name)}</div>
+            <div>
+              <div class="member-name">${r.name}</div>
+              <div class="member-meta">
+                📞 ${r.phone} • 🗓 ${r.planMonths} Month Plan (From ${formatDateIN(r.joinDate)})<br>
+                ${r.trainer ? "🏋️ " + r.trainer : ""} ${r.notes ? "• 📝 " + r.notes : ""}
+              </div>
             </div>
           </div>
           <span class="badge orange">PENDING</span>
@@ -1916,12 +2278,15 @@
     document.getElementById("dashReqCount").textContent = reqCount;
     if (reqCount > 0) {
       document.getElementById("dashReqList").innerHTML = state.requests.map(r => `
-        <div class="member-card" style="border-color:rgba(239,35,60,0.5);">
+        <div class="member-card" style="border-color:rgba(255,106,0,0.45);">
           <div class="member-top">
-            <div>
-              <div class="member-name">🆕 ${r.name}</div>
-              <div class="member-meta">
-                📞 ${r.phone} • 🗓 ${r.planMonths} Month Plan (From ${formatDateIN(r.joinDate)})
+            <div class="member-identity">
+              <div class="avatar-badge">${getInitials(r.name)}</div>
+              <div>
+                <div class="member-name">${r.name}</div>
+                <div class="member-meta">
+                  📞 ${r.phone} • 🗓 ${r.planMonths} Month Plan (From ${formatDateIN(r.joinDate)})
+                </div>
               </div>
             </div>
             <span class="badge orange">PENDING</span>
@@ -1957,8 +2322,8 @@
     document.getElementById("dashExpiringList").innerHTML = expiringSoon.length ? expiringSoon.map(m => `
       <div class="att-row">
         <div>
-          <div style="font-weight:900; font-size:16px;">${m.name} <span class="id-tag">${m.id}</span></div>
-          <div style="font-size:13px; font-weight:800; color:var(--orange);">Expires: ${formatDateIN(m.expiryDate)}</div>
+          <div style="font-weight:800; font-size:15.5px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">${m.name} <span class="id-tag">${m.id}</span></div>
+          <div class="font-mono" style="font-size:12.5px; font-weight:700; color:var(--gold); margin-top:3px;">Expires: ${formatDateIN(m.expiryDate)}</div>
         </div>
         <div style="display:flex; gap:8px;">
           <button class="btn btn-green btn-sm" onclick="openWaModal('${m.id}', 'reminder')">WHATSAPP</button>
@@ -1971,8 +2336,8 @@
     document.getElementById("dashPendingList").innerHTML = pendingMembers.length ? pendingMembers.map(m => `
       <div class="att-row">
         <div>
-          <div style="font-weight:900; font-size:16px;">${m.name} <span class="id-tag">${m.id}</span></div>
-          <div style="font-size:14px; font-weight:900; color:var(--red);">Baki: ₹${m.pendingAmount}</div>
+          <div style="font-weight:800; font-size:15.5px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">${m.name} <span class="id-tag">${m.id}</span></div>
+          <div class="font-mono" style="font-size:13.5px; font-weight:800; color:var(--red); margin-top:3px;">Baki: ₹${m.pendingAmount}</div>
         </div>
         <div style="display:flex; gap:8px;">
           <button class="btn btn-orange btn-sm" onclick="openPendingModal('${m.id}')">PAY DUE</button>
@@ -2014,15 +2379,18 @@
       return `
         <div class="member-card">
           <div class="member-top">
-            <div>
-              <div class="member-name">
-                <span class="dot ${st.color}"></span>
-                <span>${m.name}</span>
-                <span class="id-tag">${m.id}</span>
-              </div>
-              <div class="member-meta">
-                📞 ${m.phone} ${m.trainer ? "• 🏋️ " + m.trainer : ""}<br>
-                📅 ${formatDateIN(m.joinDate)} → <strong>${formatDateIN(m.expiryDate)}</strong> (${m.planMonths}m)
+            <div class="member-identity">
+              <div class="avatar-badge">${getInitials(m.name)}</div>
+              <div>
+                <div class="member-name">
+                  <span class="dot ${st.color}"></span>
+                  <span>${m.name}</span>
+                  <span class="id-tag">${m.id}</span>
+                </div>
+                <div class="member-meta">
+                  📞 ${m.phone} ${m.trainer ? "• 🏋️ " + m.trainer : ""}<br>
+                  📅 <span class="font-mono">${formatDateIN(m.joinDate)}</span> → <strong class="font-mono" style="color:#fff;">${formatDateIN(m.expiryDate)}</strong> (${m.planMonths}m)
+                </div>
               </div>
             </div>
             <div style="text-align:right;">
@@ -2060,11 +2428,14 @@
       const st = getStatus(m.expiryDate);
       return `
         <div class="att-row">
-          <div>
-            <div style="font-weight:900; font-size:16px; display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
-              <span class="dot ${st.color}"></span> ${m.name} <span class="id-tag">${m.id}</span>
+          <div class="member-identity" style="align-items:center;">
+            <div class="avatar-badge" style="width:38px;height:38px;font-size:13px;">${getInitials(m.name)}</div>
+            <div>
+              <div style="font-weight:800; font-size:15.5px; display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span class="dot ${st.color}"></span> ${m.name} <span class="id-tag">${m.id}</span>
+              </div>
+              <div style="font-size:12.5px; font-weight:700; color:var(--muted);">${m.phone} ${m.trainer ? "• " + m.trainer : ""}</div>
             </div>
-            <div style="font-size:13px; font-weight:700; color:var(--muted);">${m.phone} ${m.trainer ? "• " + m.trainer : ""}</div>
           </div>
           <button class="att-toggle ${isPresent ? "present" : ""}" onclick="toggleAttendance('${m.id}', this)">
             ${isPresent ? "✓ PRESENT" : "MARK PRESENT"}
@@ -2080,8 +2451,13 @@
     document.getElementById("paymentsList").innerHTML = list.length ? list.map(p => `
       <div class="att-row">
         <div>
-          <div style="font-weight:900; font-size:16px;">${p.memberName} <span class="id-tag">${p.memberId}</span> — <span style="color:var(--green);">₹${p.amount}</span></div>
-          <div style="font-size:13px; font-weight:700; color:var(--muted);">${formatDateIN(p.date)} • ${p.type} ${p.notes ? "• " + p.notes : ""}</div>
+          <div style="font-weight:800; font-size:15.5px; display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+            ${p.memberName} <span class="id-tag">${p.memberId}</span>
+            <span class="font-mono" style="color:var(--green);">₹${p.amount}</span>
+          </div>
+          <div style="font-size:12.5px; font-weight:700; color:var(--muted); margin-top:3px;">
+            <span class="font-mono">${formatDateIN(p.date)}</span> • ${p.type} ${p.notes ? "• " + p.notes : ""}
+          </div>
         </div>
         <button class="btn btn-green btn-sm" onclick="sendWhatsAppReceipt('${p.id}')">🧾 RECEIPT</button>
       </div>
