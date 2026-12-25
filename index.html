@@ -50,6 +50,81 @@
       transform: translateZ(0);
     }
 
+    /* LICENSE LOCK OVERLAY */
+    .license-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(5, 7, 12, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .license-overlay.open { display: flex; }
+    .license-box {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(17, 21, 31, 0.96);
+      border: 1px solid rgba(239, 35, 60, 0.45);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+    .license-icon {
+      width: 64px; height: 64px; margin: 0 auto 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      display: grid; place-items: center;
+      font-size: 30px;
+      box-shadow: 0 8px 24px rgba(239, 35, 60, 0.45);
+    }
+    .license-box h2 {
+      font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px;
+    }
+    .license-box p {
+      font-size: 14px; color: var(--muted); font-weight: 600; margin-top: 8px; line-height: 1.5;
+    }
+    .license-input {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 17px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 900;
+      padding: 14px;
+    }
+    .license-err {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--red);
+      min-height: 18px;
+    }
+    .lic-pill {
+      width: 100%;
+      background: rgba(0, 230, 118, 0.1);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      color: var(--green);
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-transform: uppercase;
+    }
+    .lic-pill.warn {
+      background: rgba(255, 171, 0, 0.14);
+      border-color: rgba(255, 171, 0, 0.45);
+      color: var(--orange);
+    }
+
     .app-shell { display: flex; min-height: 100vh; }
 
     /* LEFT SIDEBAR */
@@ -267,7 +342,7 @@
     .wa-presets { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .toast {
-      position: fixed; top: 20px; right: 20px; z-index: 95;
+      position: fixed; top: 20px; right: 20px; z-index: 250;
       background: #111827; color: #fff; padding: 12px 18px; border-radius: 12px;
       font-size: 14px; font-weight: 800; border: 2px solid var(--accent);
       display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
@@ -276,6 +351,33 @@
   </style>
 </head>
 <body>
+
+<!-- ==================== 0. SUBSCRIPTION LICENSE LOCK ==================== -->
+<div id="licenseOverlay" class="license-overlay">
+  <div class="license-box">
+    <div class="license-icon">🔐</div>
+    <h2 id="licHeading">ACTIVATE SUBSCRIPTION</h2>
+    <p id="licSubtext">App use karne ke liye apna valid Subscription License Key enter karein.</p>
+    <form onsubmit="activateLicenseKey(event)">
+      <input
+        type="text"
+        id="licKeyInput"
+        class="license-input"
+        placeholder="BG-XXXXXX-XXXX-XXXXXX"
+        autocomplete="off"
+        required
+      />
+      <div id="licError" class="license-err"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%; padding:14px; margin-top:10px; font-size:15px;">
+        🔑 ACTIVATE / UNLOCK APP
+      </button>
+    </form>
+    <button id="licCancelBtn" type="button" class="btn btn-ghost btn-sm" style="width:100%; margin-top:10px; display:none;" onclick="closeLicenseModal()">
+      Cancel (Wapas App Me Jao)
+    </button>
+    <div id="licCurrentInfo" style="margin-top:14px; font-size:12px; color:var(--muted); font-weight:700;"></div>
+  </div>
+</div>
 
 <!-- ==================== 1. PUBLIC SELF-JOIN (?join=1) ==================== -->
 <div id="publicJoinView" class="public-view">
@@ -398,6 +500,10 @@
     </nav>
 
     <div class="side-footer">
+      <button class="lic-pill" id="licStatusPill" onclick="openLicenseModal(true); toggleSidebar(false);">
+        <span id="licStatusText">🔑 Checking...</span>
+        <span>RENEW</span>
+      </button>
       <button class="btn btn-primary" style="width:100%;" onclick="openMemberModal(); toggleSidebar(false);">+ Add Member</button>
       <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="openQrModal('join'); toggleSidebar(false);">📱 QR Codes</button>
       <button class="btn btn-ghost btn-sm" style="width:100%;" onclick="openSettings(); toggleSidebar(false);">⚙ Gym Settings</button>
@@ -812,6 +918,13 @@
   const CONFIG_KEY = "gym_manager_pro_cfg_v5";
   const SAVED_MEMBER_PHONE_KEY = "gym_member_self_phone";
 
+  // ====== SUBSCRIPTION LICENSE CONFIG (KEEP SECRET SAME IN KEYGEN) ======
+  const LICENSE_SECRET = "BG_PRO_2026_SECRET_KEY_9941";
+  const LICENSE_STORAGE_KEY = "gym_manager_pro_license_v5";
+  const LICENSE_CLOCK_KEY = "gym_manager_pro_last_seen_v5";
+  let isAdminUnlocked = false;
+  let adminStarted = false;
+
   let state = { members: [], payments: [], attendance: [], requests: [] };
   let config = { gymName: DEFAULT_GYM_NAME, scriptUrl: DEFAULT_SCRIPT_URL };
   let currentTab = "dashboard";
@@ -835,6 +948,170 @@
   const debouncedRenderMembers = debounce(() => renderMembers(), 100);
   const debouncedRenderAttendance = debounce(() => renderAttendance(), 100);
   const debouncedRenderPayments = debounce(() => renderPayments(), 100);
+
+  // ====== SUBSCRIPTION KEY VALIDATOR ======
+  function computeLicenseSig(expCode, nonce) {
+    const input = expCode + "|" + nonce + "|" + LICENSE_SECRET;
+    let h1 = 0x811c9dc5;
+    let h2 = 0x9e3779b9;
+    for (let i = 0; i < input.length; i++) {
+      const c = input.charCodeAt(i);
+      h1 ^= c;
+      h1 = Math.imul(h1, 0x01000193);
+      h2 ^= (c + i * 31);
+      h2 = Math.imul(h2, 0x85ebca6b);
+    }
+    const part1 = (h1 >>> 0).toString(36).toUpperCase().padStart(4, "0").slice(-4);
+    const part2 = (h2 >>> 0).toString(36).toUpperCase().padStart(4, "0").slice(-4);
+    return (part1 + part2).slice(0, 6);
+  }
+
+  function validateLicenseKey(rawKey) {
+    if (!rawKey) return { valid: false, reason: "License key enter karein." };
+    const clean = String(rawKey).trim().toUpperCase();
+    const parts = clean.split("-");
+    if (parts.length !== 4 || parts[0] !== "BG" || parts[1].length !== 6 || parts[2].length !== 4 || parts[3].length !== 6) {
+      return { valid: false, reason: "Key format galat hai! Format: BG-XXXXXX-XXXX-XXXXXX" };
+    }
+    const [, expCode, nonce, sig] = parts;
+    if (computeLicenseSig(expCode, nonce) !== sig) {
+      return { valid: false, reason: "Invalid License Key! Sahi key enter karein." };
+    }
+
+    const expInt = parseInt(expCode, 36);
+    if (isNaN(expInt)) return { valid: false, reason: "Invalid License Key!" };
+
+    if (expInt === 99991231) {
+      return { valid: true, lifetime: true, expiryDate: "LIFETIME", daysLeft: 99999, key: clean };
+    }
+
+    const expStr8 = String(expInt).padStart(8, "0");
+    if (!/^\d{8}$/.test(expStr8)) return { valid: false, reason: "Invalid License Date!" };
+
+    const y = expStr8.slice(0, 4);
+    const m = expStr8.slice(4, 6);
+    const d = expStr8.slice(6, 8);
+    const expiryDate = `${y}-${m}-${d}`;
+    const parsed = new Date(expiryDate + "T00:00:00");
+    if (isNaN(parsed.getTime())) return { valid: false, reason: "Invalid License Date!" };
+
+    // Anti-clock rollback check
+    const nowMs = Date.now();
+    const lastSeen = Number(localStorage.getItem(LICENSE_CLOCK_KEY) || 0);
+    if (lastSeen && nowMs + 86400000 < lastSeen) {
+      return { valid: false, reason: "Device ki date/time galat set hai. Sahi date set karke refresh karein." };
+    }
+    if (!lastSeen || nowMs > lastSeen) {
+      localStorage.setItem(LICENSE_CLOCK_KEY, String(nowMs));
+    }
+
+    const left = daysLeft(expiryDate);
+    if (left < 0) {
+      return {
+        valid: false,
+        expired: true,
+        expiryDate,
+        reason: `Aapka Subscription ${formatDateIN(expiryDate)} ko expire ho chuka hai. Naya key enter karein.`
+      };
+    }
+
+    return { valid: true, lifetime: false, expiryDate, daysLeft: left, key: clean };
+  }
+
+  function updateLicensePill(info) {
+    const pill = document.getElementById("licStatusPill");
+    const txt = document.getElementById("licStatusText");
+    if (!pill || !txt) return;
+    if (info.lifetime) {
+      pill.classList.remove("warn");
+      txt.textContent = "🔑 Lifetime Active";
+    } else {
+      const isSoon = info.daysLeft <= 7;
+      pill.classList.toggle("warn", isSoon);
+      txt.textContent = info.daysLeft === 0
+        ? "🔑 Expires Today!"
+        : `🔑 ${info.daysLeft}d Left (${formatDateIN(info.expiryDate)})`;
+    }
+  }
+
+  function openLicenseModal(allowCancel = false, customMsg = "") {
+    const overlay = document.getElementById("licenseOverlay");
+    const heading = document.getElementById("licHeading");
+    const subtext = document.getElementById("licSubtext");
+    const cancelBtn = document.getElementById("licCancelBtn");
+    const errEl = document.getElementById("licError");
+    const curInfo = document.getElementById("licCurrentInfo");
+    const input = document.getElementById("licKeyInput");
+
+    errEl.textContent = customMsg || "";
+    input.value = "";
+    cancelBtn.style.display = allowCancel ? "inline-flex" : "none";
+
+    const savedKey = localStorage.getItem(LICENSE_STORAGE_KEY);
+    const check = savedKey ? validateLicenseKey(savedKey) : null;
+
+    if (allowCancel && check && check.valid) {
+      heading.textContent = "RENEW / UPDATE LICENSE";
+      subtext.textContent = "Naya subscription key enter karke apni validity badha sakte hain.";
+      curInfo.textContent = check.lifetime
+        ? "Current Plan: LIFETIME ACTIVE"
+        : `Current Valid Till: ${formatDateIN(check.expiryDate)} (${check.daysLeft} days left)`;
+    } else if (check && check.expired) {
+      heading.textContent = "SUBSCRIPTION EXPIRED";
+      subtext.textContent = "Aapka plan khatam ho gaya hai. Continue karne ke liye naya License Key daalein.";
+      curInfo.textContent = `Expired On: ${formatDateIN(check.expiryDate)}`;
+    } else {
+      heading.textContent = "ACTIVATE SUBSCRIPTION";
+      subtext.textContent = "App unlock karne ke liye apna Subscription License Key enter karein.";
+      curInfo.textContent = "";
+    }
+
+    overlay.classList.add("open");
+    setTimeout(() => input.focus(), 80);
+  }
+
+  function closeLicenseModal() {
+    if (!isAdminUnlocked) return;
+    document.getElementById("licenseOverlay").classList.remove("open");
+  }
+
+  function activateLicenseKey(e) {
+    e.preventDefault();
+    const raw = document.getElementById("licKeyInput").value;
+    const res = validateLicenseKey(raw);
+    const errEl = document.getElementById("licError");
+
+    if (!res.valid) {
+      errEl.textContent = res.reason;
+      return;
+    }
+
+    localStorage.setItem(LICENSE_STORAGE_KEY, res.key);
+    isAdminUnlocked = true;
+    errEl.textContent = "";
+    document.getElementById("licenseOverlay").classList.remove("open");
+    updateLicensePill(res);
+    showToast(res.lifetime ? "Lifetime License Activated!" : `Activated! Valid till ${formatDateIN(res.expiryDate)}`);
+
+    if (!adminStarted) {
+      startAdminEngine();
+    }
+  }
+
+  function checkLicenseGate() {
+    const savedKey = localStorage.getItem(LICENSE_STORAGE_KEY);
+    const res = validateLicenseKey(savedKey);
+    if (res.valid) {
+      isAdminUnlocked = true;
+      updateLicensePill(res);
+      document.getElementById("licenseOverlay").classList.remove("open");
+      return true;
+    } else {
+      isAdminUnlocked = false;
+      openLicenseModal(false, savedKey ? res.reason : "");
+      return false;
+    }
+  }
 
   // ====== AUTO SHORT MEMBER ID (BG-101, BG-102...) ======
   function generateMemberId() {
@@ -958,7 +1235,7 @@
   function scheduleNextSync(delay = 3000) {
     clearTimeout(syncTimer);
     syncTimer = setTimeout(async () => {
-      if (document.visibilityState === "visible") {
+      if (isAdminUnlocked && document.visibilityState === "visible") {
         await syncFromCloud(false);
       }
       scheduleNextSync(3000);
@@ -966,6 +1243,7 @@
   }
 
   async function syncFromCloud(showMsg = false) {
+    if (!isAdminUnlocked) return;
     if (isSyncing || isProcessingQueue || postQueue.length > 0) return;
     if (!showMsg && Date.now() < pauseSyncUntil) return;
     if (!navigator.onLine) {
@@ -1819,6 +2097,27 @@
     else if (currentTab === "payments") renderPayments();
   }
 
+  function startAdminEngine() {
+    if (adminStarted) return;
+    adminStarted = true;
+    document.getElementById("attDate").value = todayStr();
+    renderActiveTab();
+    syncFromCloud(false).finally(() => scheduleNextSync(3000));
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        if (checkLicenseGate()) syncFromCloud(false);
+      }
+    });
+    window.addEventListener("online", () => {
+      if (isAdminUnlocked) {
+        processPostQueue();
+        syncFromCloud(false);
+      }
+    });
+    window.addEventListener("offline", () => updateSyncStatus("offline"));
+  }
+
   // ====== INIT ======
   loadLocal();
   const params = new URLSearchParams(window.location.search);
@@ -1834,18 +2133,9 @@
     const savedPhone = localStorage.getItem(SAVED_MEMBER_PHONE_KEY);
     if (savedPhone) document.getElementById("attPhoneInput").value = savedPhone;
   } else {
-    document.getElementById("attDate").value = todayStr();
-    renderActiveTab();
-    syncFromCloud(false).finally(() => scheduleNextSync(3000));
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") syncFromCloud(false);
-    });
-    window.addEventListener("online", () => {
-      processPostQueue();
-      syncFromCloud(false);
-    });
-    window.addEventListener("offline", () => updateSyncStatus("offline"));
+    if (checkLicenseGate()) {
+      startAdminEngine();
+    }
   }
 </script>
 </body>
