@@ -281,10 +281,10 @@
         <div>
           <label>Plan Chuno *</label>
           <select id="pubPlan">
-            <option value="1">1 Month (₹999)</option>
-            <option value="3" selected>3 Months (₹2,499)</option>
-            <option value="6">6 Months (₹4,499)</option>
-            <option value="12">12 Months (₹7,999)</option>
+            <option value="1">1 Month</option>
+            <option value="3" selected>3 Months</option>
+            <option value="6">6 Months</option>
+            <option value="12">12 Months</option>
           </select>
         </div>
         <div><label>Joining Date *</label><input type="date" id="pubJoinDate" required /></div>
@@ -660,19 +660,19 @@
       <div class="form-row">
         <div>
           <label>Plan</label>
-          <select id="apPlan" onchange="calcApproveExpiry(true)">
-            <option value="1">1 Month (₹999)</option>
-            <option value="3">3 Months (₹2,499)</option>
-            <option value="6">6 Months (₹4,499)</option>
-            <option value="12">12 Months (₹7,999)</option>
+          <select id="apPlan" onchange="calcApproveExpiry()">
+            <option value="1">1 Month</option>
+            <option value="3">3 Months</option>
+            <option value="6">6 Months</option>
+            <option value="12">12 Months</option>
           </select>
         </div>
-        <div><label>Joining Date</label><input type="date" id="apJoinDate" required onchange="calcApproveExpiry(false)" /></div>
+        <div><label>Joining Date</label><input type="date" id="apJoinDate" required onchange="calcApproveExpiry()" /></div>
       </div>
       <div><label>Expiry Date (Auto)</label><input type="date" id="apExpiryDate" required /></div>
       <div class="form-row">
-        <div><label>Total Fees (₹) *</label><input type="number" id="apTotalFees" required min="0" /></div>
-        <div><label>Abhi Paid (₹) *</label><input type="number" id="apPaidAmount" required min="0" /></div>
+        <div><label>Total Fees (₹) *</label><input type="number" id="apTotalFees" required min="0" placeholder="Enter amount" /></div>
+        <div><label>Abhi Paid (₹) *</label><input type="number" id="apPaidAmount" required min="0" placeholder="Enter amount" /></div>
       </div>
       <div class="modal-foot">
         <button type="button" class="btn btn-ghost" onclick="closeModal('approveModal')">Cancel</button>
@@ -700,21 +700,21 @@
         <div><label>Trainer / Batch</label><input type="text" id="mTrainer" placeholder="Amit / Morning" /></div>
         <div>
           <label>Plan</label>
-          <select id="mPlan" onchange="autoCalcExpiry(true)">
-            <option value="1">1 Month (₹999)</option>
-            <option value="3" selected>3 Months (₹2,499)</option>
-            <option value="6">6 Months (₹4,499)</option>
-            <option value="12">12 Months (₹7,999)</option>
+          <select id="mPlan" onchange="autoCalcExpiry()">
+            <option value="1">1 Month</option>
+            <option value="3" selected>3 Months</option>
+            <option value="6">6 Months</option>
+            <option value="12">12 Months</option>
           </select>
         </div>
       </div>
       <div class="form-row">
-        <div><label>Joining Date *</label><input type="date" id="mJoinDate" required onchange="autoCalcExpiry(false)" /></div>
+        <div><label>Joining Date *</label><input type="date" id="mJoinDate" required onchange="autoCalcExpiry()" /></div>
         <div><label>Expiry Date *</label><input type="date" id="mExpiryDate" required /></div>
       </div>
       <div class="form-row">
-        <div><label>Total Fees (₹) *</label><input type="number" id="mTotalFees" required min="0" oninput="autoCalcPending()" /></div>
-        <div><label>Abhi Paid (₹) *</label><input type="number" id="mPaidAmount" required min="0" oninput="autoCalcPending()" /></div>
+        <div><label>Total Fees (₹) *</label><input type="number" id="mTotalFees" required min="0" placeholder="Enter amount" oninput="autoCalcPending()" /></div>
+        <div><label>Abhi Paid (₹) *</label><input type="number" id="mPaidAmount" required min="0" placeholder="Enter amount" oninput="autoCalcPending()" /></div>
       </div>
       <div class="font-mono" style="font-size:14px; color:var(--gold); font-weight:800;" id="mPendingPreview">Pending Fees: ₹0</div>
       <div class="modal-foot">
@@ -735,18 +735,18 @@
       <div class="form-row">
         <div>
           <label>Naya Plan</label>
-          <select id="rPlan" onchange="calcRenewExpiry(true)">
-            <option value="1">1 Month (₹999)</option>
-            <option value="3" selected>3 Months (₹2,499)</option>
-            <option value="6">6 Months (₹4,499)</option>
-            <option value="12">12 Months (₹7,999)</option>
+          <select id="rPlan" onchange="calcRenewExpiry()">
+            <option value="1">1 Month</option>
+            <option value="3" selected>3 Months</option>
+            <option value="6">6 Months</option>
+            <option value="12">12 Months</option>
           </select>
         </div>
         <div><label>Nayi Expiry Date</label><input type="date" id="rExpiryDate" required /></div>
       </div>
       <div class="form-row">
-        <div><label>Plan Fees (₹)</label><input type="number" id="rTotalFees" required min="0" /></div>
-        <div><label>Abhi Paid (₹)</label><input type="number" id="rPaidNow" required min="0" /></div>
+        <div><label>Plan Fees (₹) *</label><input type="number" id="rTotalFees" required min="0" placeholder="Enter amount" /></div>
+        <div><label>Abhi Paid (₹) *</label><input type="number" id="rPaidNow" required min="0" placeholder="Enter amount" /></div>
       </div>
       <div class="modal-foot">
         <button type="button" class="btn btn-ghost" onclick="closeModal('renewModal')">Cancel</button>
@@ -801,7 +801,6 @@
 <script>
   const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx03QTUoGcUNDnwi5x9997lyukMXrwDA0IrQXwF52YlA9syB3GIuShgE3eOpB1PK04j/exec";
   const DEFAULT_GYM_NAME = "BALAJI GYM";
-  const PLAN_RATES = { 1: 999, 3: 2499, 6: 4499, 12: 7999 };
   const SYNC_INTERVAL_MS = 25000;
 
   const STORAGE_KEY = "gym_manager_pro_v6";
@@ -1351,13 +1350,14 @@
     document.getElementById("apMemberIdPreview").value = generateMemberId();
     document.getElementById("apPlan").value = r.planMonths || 3;
     document.getElementById("apJoinDate").value = r.joinDate || todayStr();
-    calcApproveExpiry(true);
+    document.getElementById("apTotalFees").value = "";
+    document.getElementById("apPaidAmount").value = "";
+    calcApproveExpiry();
     document.getElementById("approveModal").classList.add("open");
   }
-  function calcApproveExpiry(autoPrice = false) {
+  function calcApproveExpiry() {
     const join = document.getElementById("apJoinDate").value, plan = Number(document.getElementById("apPlan").value);
     if (join) document.getElementById("apExpiryDate").value = addMonths(join, plan);
-    if (autoPrice && PLAN_RATES[plan]) { document.getElementById("apTotalFees").value = PLAN_RATES[plan]; document.getElementById("apPaidAmount").value = PLAN_RATES[plan]; }
   }
   function confirmApprove(e) {
     e.preventDefault(); if (guardDoubleClick()) return;
@@ -1422,17 +1422,15 @@
       document.getElementById("memberModalTitle").textContent = "NAYA MEMBER ADD KARO";
       document.getElementById("mIdDisplay").value = generateMemberId();
       document.getElementById("mJoinDate").value = todayStr();
-      autoCalcExpiry(true);
+      document.getElementById("mTotalFees").value = "";
+      document.getElementById("mPaidAmount").value = "";
+      autoCalcExpiry();
     }
     autoCalcPending(); document.getElementById("memberModal").classList.add("open");
   }
-  function autoCalcExpiry(autoPrice = false) {
+  function autoCalcExpiry() {
     const join = document.getElementById("mJoinDate").value, plan = Number(document.getElementById("mPlan").value);
     if (join) document.getElementById("mExpiryDate").value = addMonths(join, plan);
-    if (autoPrice && !document.getElementById("mId").value && PLAN_RATES[plan]) {
-      document.getElementById("mTotalFees").value = PLAN_RATES[plan]; document.getElementById("mPaidAmount").value = PLAN_RATES[plan];
-      autoCalcPending();
-    }
   }
   function autoCalcPending() {
     const p = Math.max(0, Number(document.getElementById("mTotalFees").value || 0) - Number(document.getElementById("mPaidAmount").value || 0));
@@ -1480,14 +1478,15 @@
     document.getElementById("rMemberId").value = m.id;
     document.getElementById("rMemberInfo").textContent = `${m.name} [${m.id}] (Expiry: ${formatDateIN(m.expiryDate)})`;
     document.getElementById("rPlan").value = m.planMonths || 3;
-    calcRenewExpiry(true); document.getElementById("renewModal").classList.add("open");
+    document.getElementById("rTotalFees").value = "";
+    document.getElementById("rPaidNow").value = "";
+    calcRenewExpiry(); document.getElementById("renewModal").classList.add("open");
   }
-  function calcRenewExpiry(autoPrice = false) {
+  function calcRenewExpiry() {
     const m = state.members.find(x => String(x.id) === String(document.getElementById("rMemberId").value));
     const plan = Number(document.getElementById("rPlan").value);
     const base = (m && daysLeft(m.expiryDate) >= 0) ? m.expiryDate : todayStr();
     document.getElementById("rExpiryDate").value = addMonths(base, plan);
-    if (autoPrice && PLAN_RATES[plan]) { document.getElementById("rTotalFees").value = PLAN_RATES[plan]; document.getElementById("rPaidNow").value = PLAN_RATES[plan]; }
   }
   function confirmRenew(e) {
     e.preventDefault(); if (guardDoubleClick()) return;
@@ -1672,7 +1671,7 @@
     const list = state.enquiries.filter(item => (!stF || item.status === stF) && (!q || `${item.name} ${item.phone} ${item.goal} ${item.notes}`.toLowerCase().includes(q)));
     document.getElementById("enquiriesList").innerHTML = list.length ? list.map(item => {
       const col = item.status === "Joined" ? "green" : item.status === "Lost" ? "red" : item.status === "Trial" ? "purple" : "orange";
-      const waMsg = `Hi ${item.name}, *${config.gymName}* me visit karne ke liye thank you! Aap apna workout kab se start kar rahe hain? Plans start at ₹999/month. 💪`;
+      const waMsg = `Hi ${item.name}, *${config.gymName}* me visit karne ke liye thank you! Aap apna workout kab se start kar rahe hain? Plans aur offers ke liye desk par milein. 💪`;
       return `<div class="member-card"><div class="member-top"><div class="member-identity"><div class="avatar-badge">${getInitials(item.name)}</div><div><div class="member-name">${item.name}</div><div class="member-meta">📞 ${item.phone} ${item.goal ? "• 🎯 " + item.goal : ""}<br>${item.followUpDate ? "📅 Follow-Up: " + formatDateIN(item.followUpDate) : ""} ${item.notes ? "• 📝 " + item.notes : ""}</div></div></div><span class="badge ${col}">${item.status || "New"}</span></div><div class="member-actions"><button class="btn btn-green btn-sm" onclick="window.open('https://wa.me/${cleanPhone(item.phone)}?text=${encodeURIComponent(waMsg)}','_blank')">💬 FOLLOW-UP</button>${item.status !== "Joined" ? `<button class="btn btn-blue btn-sm" onclick="convertEnquiryToMember('${item.id}')">✓ CONVERT</button>` : ""}<button class="btn btn-ghost btn-sm" onclick="openEnquiryModal('${item.id}')">EDIT</button><button class="btn btn-danger btn-sm" onclick="deleteEnquiry('${item.id}')">DELETE</button></div></div>`;
     }).join("") : `<div class="empty">Abhi koi enquiry / trial entry nahi hai.</div>`;
   }
